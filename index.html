@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#070b12}
+  body{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:#aeb9cc;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent,#1c71d8);color:#070b12}
+  a{color:inherit;text-decoration:none}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes scan{0%{background-position:0 0}100%{background-position:0 -800px}}
+  @keyframes crtOn{
+    0%{opacity:0;transform:scale(1,1);background:rgba(28,113,216,0)}
+    6%{opacity:1;transform:scale(1.25,0.004);background:rgba(255,255,255,0.95)}
+    16%{opacity:1;transform:scale(1,1);background:rgba(28,113,216,0.10)}
+    20%{opacity:.2}
+    28%{opacity:.85}
+    40%{opacity:.1}
+    55%{opacity:.6}
+    100%{opacity:0}
+  }
+  image-slot{display:block;width:100%}
+  image-slot[id$="-hero"]{aspect-ratio:16/7}
+  image-slot:not([id$="-hero"]){aspect-ratio:4/3}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px,rgba(0,0,0,0) 4px);
+    opacity:.55;mix-blend-mode:multiply}
+</style>
+</helmet>
+<div style="--accent: {{ accent }};min-height:100vh;position:relative;overflow-x:hidden">
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(7,11,18,.82);backdrop-filter:blur(6px);border-bottom:1px solid #1d2840;font-size:12px;letter-spacing:.04em">
+    <div style="display:flex;align-items:center;gap:10px;text-transform:uppercase">
+      <span style="width:8px;height:8px;background:var(--accent,#1c71d8);display:inline-block;animation:blink 1.4s step-end infinite;box-shadow:0 0 8px var(--accent,#1c71d8)"></span>
+      <span style="color:#dfe8f5;font-weight:700">marino_systems</span>
+      <span style="color:#5a6b82">// robotics_eng</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;color:#5a6b82">
+      <a href="#about" style="text-transform:uppercase" style-hover="color:var(--accent,#1c71d8)">about</a>
+      <a href="#projects" style="text-transform:uppercase" style-hover="color:var(--accent,#1c71d8)"></a>
+      <span style="color:#aeb9cc">{{ clock }}</span>
+    </div>
+  </header>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main style="padding:0 clamp(16px,4vw,48px)">
+
+    <!-- HERO -->
+    <section style="min-height:100vh;display:flex;align-items:center;padding-top:72px;padding-bottom:48px">
+      <div style="width:100%;display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,48px);align-items:center">
+        <div style="flex:1 1 300px;min-width:0">
+          <div style="color:#5a6b82;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">┌─ identity ──────────────</div>
+          <h1 style="margin:0;font-weight:800;line-height:.96;letter-spacing:-.02em;font-size:clamp(2.6rem,8.5vw,6.5rem);color:#eef3fb;text-wrap:balance">{{ name }}</h1>
+          <div style="margin-top:18px;display:flex;align-items:flex-start;gap:10px;font-size:clamp(.95rem,1.6vw,1.25rem);line-height:1.55;color:#aeb9cc;max-width:46ch">
+            <span style="color:var(--accent,#1c71d8);flex:none">&gt;</span>
+            <span>{{ typed }}<span style="display:inline-block;width:.62ch;height:1.05em;transform:translateY(.16em);background:var(--accent,#1c71d8);margin-left:2px;animation:blink 1s step-end infinite;box-shadow:0 0 10px var(--accent,#1c71d8)"></span></span>
+          </div>
+          <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12px;letter-spacing:.06em;color:#5a6b82;text-transform:uppercase">
+            <span><span style="color: var(--accent,#1c71d8);">◍</span> loc: LONDON, UK</span>
+            
+            <span><span style="color:var(--accent,#1c71d8)">◍</span> status: open to collab</span>
+          </div>
+        </div>
+        <div style="flex:1 1 460px;min-width:0;container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:26px">
+          <pre aria-hidden="true" style="margin:0;color:#5b79ab;font-size:min(3.7cqi,24px);line-height:1.16;letter-spacing:0;text-shadow:0 0 10px rgba(91,121,171,.5);white-space:pre">            ╭────────────────────────╮
+            │ ╭────────────────────╮ │
+            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │ ╭─╮
+            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │─┤R│
+            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │ ╰─╯
+            │ ╰────────────────────╯ │
+            ╰───────────┬────────────╯
+                        │
+               ╭────────┴────────╮
+       ◢█◣     │                 │   ╭───╮
+       ╱ ╲─────┤   ‹ ROBO·OS ›   ├───┤ ◉ │
+       ╲█╱     │     ▮  ▮  ▮     │   ╰───╯
+               ╰────────┬────────╯
+            ╔═══════════╧═════════╗
+            ║   ◯      ◯      ◯   ║
+            ╚═════════════════════╝
+        ─────────────────────────────────</pre>
+          <div style="width:100%;max-width:360px;border:1px solid #1d2840;background:#0b1220;padding:16px 18px;font-size:12px;letter-spacing:.02em">
+            <div style="display:flex;justify-content:space-between;color:#5a6b82;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px">
+              <span style="white-space:nowrap">sys//diagnostic</span><span style="color:var(--accent,#1c71d8);white-space:nowrap">● live</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <span style="color:#8294ad;white-space:nowrap">boot sequence</span>
+                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
+                <span style="color:#7fae8a">DONE</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <span style="color:#8294ad;white-space:nowrap">servo calibration</span>
+                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
+                <span style="color:#7fae8a">100%</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <span style="color:#8294ad;white-space:nowrap">vision array</span>
+                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
+                <span style="color:#7fae8a">ONLINE</span>
+              </div>
+            </div>
+            <div style="margin-top:16px">
+              <div style="display:flex;justify-content:space-between;color:#8294ad;margin-bottom:7px">
+                <span style="white-space:nowrap">task load</span><span style="color:var(--accent,#1c71d8)">70%</span>
+              </div>
+              <div style="display:flex;gap:3px;font-family:inherit;color:var(--accent,#1c71d8);letter-spacing:1px">▓▓▓▓▓▓▓<span style="color:#1d2840">░░░</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="padding:72px 0;border-top:1px solid #1d2840">
+      <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:36px">
+        <span style="color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.1em">02</span>
+        <h2 style="margin:0;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#eef3fb;letter-spacing:.02em">// about.txt</h2>
+        <span style="flex:1;height:1px;background:#1d2840"></span>
+      </div>
+      <p style="max-width:70ch;font-size:clamp(.95rem,1.5vw,1.15rem);line-height:1.7;color:#aeb9cc;margin:0 0 44px">
+       I'm a robotics engineer focused on systems that work outside the lab — the perception, control, and embedded software that has to stay reliable when it meets real hardware and real users. My work spans the full stack: I'm as comfortable tuning a control loop as I am tracing a sensor fault back to a missing pull-up resistor on an oscilloscope. I'm currently completing an MSc in Robotics at King's College London, building on a First-Class BEng in Computer Systems Engineering and Robotics.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+        <sc-for list="{{ skills }}" as="col" hint-placeholder-count="3">
+          <div style="border:1px solid #1d2840;background:#0b1220;padding:20px 22px">
+            <div style="display:flex;justify-content:space-between;align-items:center;color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.08em;margin-bottom:16px;text-transform:uppercase">
+              <span>{{ col.head }}</span><span style="color:#2c3c5c">[{{ col.count }}]</span>
+            </div>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="5">
+                <li style="display:flex;gap:10px;font-size:13.5px;color:#aeb9cc;line-height:1.4">
+                  <span style="color:#3f5a86;flex:none">→</span><span>{{ it }}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="padding:72px 0 110px;border-top:1px solid #1d2840">
+      <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:14px">
+        <span style="color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.1em">03</span>
+        <h2 style="margin:0;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#eef3fb;letter-spacing:.02em">// projects.dir</h2>
+        <span style="flex:1;height:1px;background:#1d2840"></span>
+        <span style="color:#5a6b82;font-size:12px">{{ projectCount }} entries</span>
+      </div>
+      <div style="border:1px solid #1d2840">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+          <button onClick="{{ p.onOpen }}" style="appearance:none;cursor:pointer;text-align:left;width:100%;background:transparent;border:none;border-top:1px solid #141d30;color:inherit;font:inherit;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:22px clamp(16px,3vw,32px);transition:background .12s,color .12s" style-hover="background:#0d1626;color:var(--accent,#1c71d8)">
+            <span style="color:#3f5a86;font-weight:700;font-size:13px;flex:none;width:2.5ch">{{ p.idx }}</span>
+            <span style="font-weight:700;font-size:clamp(1.05rem,2.4vw,1.55rem);letter-spacing:.01em;flex:1 1 220px;min-width:0">{{ p.title }}</span>
+            <span style="color:#8294ad;font-size:13px;flex:2 1 240px;min-width:0">{{ p.sub }}</span>
+            <span style="color:#5a6b82;font-size:11px;letter-spacing:.08em;flex:none;text-transform:uppercase">{{ p.tags }}</span>
+            <span style="color:#5a6b82;font-size:13px;flex:none">{{ p.year }}</span>
+            <span style="flex:none;font-weight:700">↗</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin-top:48px;color:#2c3c5c;font-size:11px;letter-spacing:.06em">— EOF — © {{ name }} // compiled in monospace</div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- PROJECT DETAIL -->
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+  <main style="padding:96px clamp(16px,4vw,48px) 110px;min-height:100vh">
+    <button onClick="{{ goHome }}" style="appearance:none;cursor:pointer;background:transparent;border:1px solid #1d2840;color:#aeb9cc;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;display:inline-flex;gap:8px;align-items:center;margin-bottom:40px" style-hover="border-color:var(--accent,#1c71d8);color:var(--accent,#1c71d8)">← cd ../projects</button>
+
+    <div style="color:#5a6b82;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px">┌─ project {{ active.idx }} ──────────────</div>
+    <h1 style="margin:0;font-weight:800;font-size:clamp(2.2rem,7vw,5rem);line-height:1;letter-spacing:-.02em;color:#eef3fb">{{ active.title }}</h1>
+    <p style="margin:18px 0 0;font-size:clamp(1rem,1.8vw,1.3rem);color:var(--accent,#1c71d8)">{{ active.sub }}</p>
+
+    <div style="margin-top:40px;border:1px solid #1d2840;background:#0b1220;padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 6px 12px">
+        <span>// capture_00.img — hero</span><span>{{ active.title }}</span>
+      </div>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-hero" shape="rect" radius="0" placeholder="drag hero image here" style="display:block;width:100%;aspect-ratio:16/7" hint-size="100%,420px"></x-import>
+    </div>
+
+    <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px)">
+      <div style="flex:2 1 420px;min-width:0">
+        <p style="font-size:clamp(.95rem,1.5vw,1.12rem);line-height:1.75;color:#bcc7d8;max-width:64ch;margin:0 0 36px;white-space:pre-line">{{ active.desc }}</p>
+        <div style="color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px">// build_log</div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <sc-for list="{{ active.highlights }}" as="h" hint-placeholder-count="4">
+            <li style="display:flex;gap:12px;font-size:14.5px;line-height:1.55;color:#aeb9cc;border-left:2px solid #1d2840;padding-left:16px">
+              <span style="color:var(--accent,#1c71d8);flex:none">+</span><span>{{ h }}</span>
+            </li>
+          </sc-for>
+        </ul>
+
+        <div style="margin-top:44px;color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">// gallery</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
+            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture_01.img</div>
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-a" shape="rect" radius="0" placeholder="drag image" style="display:block;width:100%;aspect-ratio:4/3" hint-size="100%,180px"></x-import>
+          </div>
+          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
+            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture_02.img</div>
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-b" shape="rect" radius="0" placeholder="drag image" style="display:block;width:100%;aspect-ratio:4/3" hint-size="100%,180px"></x-import>
+          </div>
+        </div>
+      </div>
+      <aside style="flex:1 1 220px;min-width:0;border:1px solid #1d2840;background:#0b1220;padding:24px;align-self:flex-start">
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div>
+            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">role</div>
+            <div style="color:#eef3fb;font-size:14.5px">{{ active.role }}</div>
+          </div>
+          <div>
+            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">year</div>
+            <div style="color:#eef3fb;font-size:14.5px">{{ active.year }}</div>
+          </div>
+          <div>
+            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">stack</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px">
+              <sc-for list="{{ active.stack }}" as="s" hint-placeholder-count="5">
+                <span style="border:1px solid #25344f;color:#aeb9cc;font-size:12px;padding:4px 9px">{{ s }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <nav style="margin-top:64px;border-top:1px solid #1d2840;padding-top:24px;display:flex;justify-content:space-between;gap:16px;font-size:13px">
+      <button onClick="{{ prevProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit" style-hover="color:var(--accent,#1c71d8)">← {{ prevTitle }}</button>
+      <button onClick="{{ nextProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit;text-align:right" style-hover="color:var(--accent,#1c71d8)">{{ nextTitle }} →</button>
+    </nav>
+  </main>
+  </sc-if>
+
+  <!-- CRT FLICKER OVERLAY -->
+  <sc-if value="{{ flicker }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:55;pointer-events:none;animation:crtOn .62s steps(60) forwards;background:rgba(28,113,216,.08);mix-blend-mode:screen"></div>
+    <div style="position:fixed;inset:0;z-index:54;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,.5) 2px,rgba(0,0,0,0) 3px);opacity:.5;animation:scan .5s linear"></div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1c71d8&quot;},&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Marino Calcagni&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Designing autonomous systems at the edge of hardware and code — where servos meet shaders.&quot;}}">
+class Component extends DCLogic {
+  state = { view: 'home', activeId: null, typed: '', flicker: false, clock: '' };
+
+  PROJECTS = [
+    { id:'hexapod', idx:'01', title:'HANDOVER-ARM', sub:'Language-guided robotic arm that hands tools on verbal request', tags:'ROS2 · ACT · CV', year:'2025',
+      role:'Solo', stack:['Python',' ACT / LeRobot','OpenCV','Hugging Face'],
+      desc:'A robotic manipulator that listens to a spoken request, identifies the right object and the person asking, and hands it over — built to test whether imitation-learned manipulation holds up in live human-facing conditions rather than scripted demos. The interesting problem wasn\'t any single component but the coupling between them: a language request has to resolve to a target object, perception has to localize it, and the policy has to execute a handover that accounts for where the person actually is. Tying perception, language, and learned control into one loop that succeeds repeatably on real hardware was the core of the work.',
+      highlights:['Integrated an ACT (Action Chunking Transformer) policy via the Hugging Face / LeRobot framework for imitation-learned manipulation.','Computer-vision pipeline for user and object recognition, enabling response to multiple verbal queries.','Reached ~90% success rate across real-world handover tests.','Owned every layer: model integration, perception, hardware calibration, and iterative physical testing.'] },
+    
+      { id:'swarm', idx:'02', title:'GESTURE-DRIVE', sub:'Wearable gesture interface for accessible vehicle control', tags:'IMU · EMBEDDED · HAPTICS', year:'2024',
+      role:'Solo end to end', stack:['IMU Fusion','Embedded C','Gyroscope','Haptics','Kalman'],
+      desc:'A smartwatch-worn system that turns wrist motion into real-time vehicle control, with haptic warnings when the vehicle nears an obstacle. The design goal was accessibility — intuitive remote driving for people who can\'t use conventional controls, applicable to powered wheelchairs and industrial vehicles. The engineering challenge was making it trustworthy: raw IMU and gyroscope data is noisy, and a control interface a person relies on for movement can\'t lag or misread a gesture. That meant fusing the sensors into a clean motion signal and keeping the wireless control path low-latency enough to feel immediate.',
+      highlights:['Fused gyroscope and IMU data into a wireless, low-latency control loop.','Haptic feedback triggered on obstacle detection within 5 cm.','Validated in both simulation and real-world testing.'] },
+   
+      { id:'tactile', idx:'03', title:'ELASTIC-JOINT-CTRL', sub:'Impedance control of a series-elastic robot', tags:'Drake · PID · Python', year:'2026',
+      role:' MSc project', stack:['Drake','PID','Python'],
+      desc:'Controlling a manipulator with a physical spring in series at each joint. Elastic joints make a robot safer and more compliant for contact with people and the environment, but they\'re far harder to control — the spring decouples the motor from the link, so commanding the motor no longer directly commands the link, and the stored elastic energy wants to oscillate. The work centered on a cascaded double-PID architecture paired with impedance control: an inner loop regulating the motor/spring deflection and an outer loop shaping how the link responds, so the arm behaves like a tunable spring-damper rather than a stiff position servo. The payoff is a robot that can be commanded to a target and yield safely when it meets an external force, instead of fighting it.',
+      highlights:['Designed a cascaded double-PID controller — inner loop on spring deflection / motor state, outer loop on link position.',' Implemented impedance control to render a target stiffness and damping at the end effector, trading rigid tracking for safe compliance.','Tuned and validated the controller in simulation, analysing stability and the tracking-vs-compliance trade-off.'] },
+   
+      { id:'odom', idx:'04', title:'POMODORO-TIMER', sub:'Focus timer built from a repurposed printer ', tags:'HARDWARE-HACK · EMBEDDED', year:'2026',
+      role:'Team — hackathon', stack:['Hardware Hacking','Embedded','C++'],
+      desc:'Built at a King\'s College London Robotics & Electronics Societies hardware hackathon: stripping a discarded printer for its motors, mechanics and electronics and rebuilding them into a working Pomodoro focus timer. The fun was constraint-driven engineering — you don\'t get to pick your parts, you reverse-engineer what the printer gives you and design around it, all inside the hackathon clock. Took third place.',
+      highlights:['Reverse-engineered a printer\'s mechanics and drive electronics for reuse.','Repurposed the salvaged hardware into a functioning Pomodoro timer.','Delivered a working build under hackathon time pressure.','Third place winner.'] },
+   
+      { id:'crtsynth', idx:'05', title:'CRT-SYNTH', sub:'Generative art engine for vintage CRT displays', tags:'WEBGL · SHADERS', year:'2023',
+      role:'Creative Technologist', stack:['WebGL','GLSL','Web Audio','Raspberry Pi'],
+      desc:'A side project that got out of hand. CRT-SYNTH drives real cathode-ray tubes with audio-reactive generative shaders, embracing the bloom, the scanlines, and the phosphor decay instead of fighting them.\n\nThe aesthetic of this very site grew out of it.',
+      highlights:['Custom GLSL post-stack emulating phosphor persistence and beam bloom.','Audio-reactive field synthesis driven by live Web Audio analysis.','Runs headless on a Raspberry Pi feeding an analog CRT via composite.','Exhibited in two gallery installations.'] },
+  ];
+
+  ROBOT = [
+    "               ┌─────────────────┐",
+    "            ╔══╧══╗         ╔══╧══╗",
+    "            ║ ╭─╮ ║         ║ ╭─╮ ║",
+    "            ║ │◉│ ║         ║ │◉│ ║",
+    "            ║ ╰─╯ ║         ║ ╰─╯ ║",
+    "            ╚══╤══╝         ╚══╤══╝",
+    "               ╰───────┬───────╯",
+    "                 ╔═════╧═════╗",
+    "          ╭──╮   ║ ▣ ▣ ▣ ▣ ▣ ║   ╭──╮",
+    "          │░▓╞═══╣ ▞▚▞▚▞▚▞▚▞ ╠═══╡▓░│",
+    "          │▒▓╞═══╣  ▪ UNIT·7 ╠═══╡▓▒│",
+    "          ╰──╯   ╚═════╦═════╝   ╰──╯",
+    "                ▟▀▀▀▀▀▀▙ ▟▀▀▀▀▀▀▙",
+    "                ┃▞▞▞▞▞▞┃ ┃▞▞▞▞▞▞┃",
+    "                ┃▚▚▚▚▚▚┃ ┃▚▚▚▚▚▚┃",
+    "                ▜▄▄▄▄▄▄▟ ▜▄▄▄▄▄▄▟",
+  ].join("\n");
+
+  skills = [
+    { head:'ROBOTICS', items:['ROS2 / ROS','Motion Planning','Kinematics & Dynamics','SLAM & Localization','Control Theory'] },
+    { head:'HARDWARE & EMBEDDED', items:['PCB Design & Testing','FPGA ','Embedded C ','Sensor Fusion','Actuator Drivers'] },
+    { head:'PERCEPTION & ML', items:['OpenCV','ACT / Imitation Learning','Hugging Face',' Gazebo / MuJoCo','Python'] },
+  ];
+
+  componentDidMount() {
+    const full = this.props.subtitle ?? 'Designing autonomous systems at the edge of hardware and code — where servos meet shaders.';
+    let i = 0;
+    this.typeTimer = setInterval(() => {
+      i++;
+      this.setState({ typed: full.slice(0, i) });
+      if (i >= full.length) clearInterval(this.typeTimer);
+    }, 42);
+    const tick = () => {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      this.setState({ clock: `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}` });
+    };
+    tick();
+    this.clockTimer = setInterval(tick, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.typeTimer); clearInterval(this.clockTimer); }
+
+  flickTo(next) {
+    this.setState({ flicker: true });
+    setTimeout(() => { next(); try { window.scrollTo(0, 0); } catch (e) {} }, 270);
+    setTimeout(() => { this.setState({ flicker: false }); }, 640);
+  }
+  openProject(id) { this.flickTo(() => this.setState({ view: 'detail', activeId: id })); }
+  goHome() { this.flickTo(() => this.setState({ view: 'home', activeId: null })); }
+  step(dir) {
+    const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
+    const n = (i + dir + this.PROJECTS.length) % this.PROJECTS.length;
+    this.openProject(this.PROJECTS[n].id);
+  }
+
+  renderVals() {
+    const projects = this.PROJECTS.map(p => ({ ...p, onOpen: () => this.openProject(p.id) }));
+    const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
+    const active = i >= 0 ? this.PROJECTS[i] : null;
+    const prev = i >= 0 ? this.PROJECTS[(i - 1 + this.PROJECTS.length) % this.PROJECTS.length] : null;
+    const nextP = i >= 0 ? this.PROJECTS[(i + 1) % this.PROJECTS.length] : null;
+    return {
+      accent: this.props.accent ?? '#1c71d8',
+      name: this.props.name ?? 'Marino Calcagni',
+      typed: this.state.typed,
+      clock: this.state.clock,
+      robot: this.ROBOT,
+      skills: this.skills.map(s => ({ ...s, count: s.items.length })),
+      projects,
+      projectCount: this.PROJECTS.length,
+      isHome: this.state.view === 'home',
+      isDetail: this.state.view === 'detail',
+      flicker: this.state.flicker,
+      active,
+      prevTitle: prev ? prev.title : '',
+      nextTitle: nextP ? nextP.title : '',
+      goHome: () => this.goHome(),
+      prevProject: () => this.step(-1),
+      nextProject: () => this.step(1),
+    };
+  }
+}
+</script>
+</body>
+</html>
