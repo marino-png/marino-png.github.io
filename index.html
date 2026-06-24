@@ -29,9 +29,13 @@
     55%{opacity:.6}
     100%{opacity:0}
   }
-  image-slot{display:block;width:100%}
-  image-slot[id$="-hero"]{aspect-ratio:16/7}
-  image-slot:not([id$="-hero"]){aspect-ratio:4/3}
+  .proj-row{display:grid;grid-template-columns:3ch minmax(0,1.3fr) minmax(0,2fr) minmax(0,1fr) 5ch 1.5ch;align-items:center;gap:10px 22px}
+  .proj-year{text-align:right}
+  @media(max-width:820px){
+    .proj-row{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+    .proj-year{text-align:left}
+    .proj-arrow{display:none}
+  }
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
     background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px,rgba(0,0,0,0) 4px);
     opacity:.55;mix-blend-mode:multiply}
@@ -159,13 +163,13 @@
       </div>
       <div style="border:1px solid #1d2840">
         <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
-          <button onClick="{{ p.onOpen }}" style="appearance:none;cursor:pointer;text-align:left;width:100%;background:transparent;border:none;border-top:1px solid #141d30;color:inherit;font:inherit;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:22px clamp(16px,3vw,32px);transition:background .12s,color .12s" style-hover="background:#0d1626;color:var(--accent,#1c71d8)">
-            <span style="color:#3f5a86;font-weight:700;font-size:13px;flex:none;width:2.5ch">{{ p.idx }}</span>
-            <span style="font-weight:700;font-size:clamp(1.05rem,2.4vw,1.55rem);letter-spacing:.01em;flex:1 1 220px;min-width:0">{{ p.title }}</span>
-            <span style="color:#8294ad;font-size:13px;flex:2 1 240px;min-width:0">{{ p.sub }}</span>
-            <span style="color:#5a6b82;font-size:11px;letter-spacing:.08em;flex:none;text-transform:uppercase">{{ p.tags }}</span>
-            <span style="color:#5a6b82;font-size:13px;flex:none">{{ p.year }}</span>
-            <span style="flex:none;font-weight:700">↗</span>
+          <button onClick="{{ p.onOpen }}" class="proj-row" style="appearance:none;cursor:pointer;text-align:left;width:100%;background:transparent;border:none;border-top:1px solid #141d30;color:inherit;font:inherit;padding:22px clamp(16px,3vw,32px);transition:background .12s,color .12s" style-hover="background:#0d1626;color:var(--accent,#1c71d8)">
+            <span class="proj-idx" style="color:#3f5a86;font-weight:700;font-size:13px;min-width:0">{{ p.idx }}</span>
+            <span class="proj-title" style="font-weight:700;font-size:clamp(1.05rem,2.4vw,1.55rem);letter-spacing:.01em;min-width:0">{{ p.title }}</span>
+            <span class="proj-sub" style="color:#8294ad;font-size:13px;min-width:0">{{ p.sub }}</span>
+            <span class="proj-tags" style="color:#5a6b82;font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-width:0">{{ p.tags }}</span>
+            <span class="proj-year" style="color:#5a6b82;font-size:13px;min-width:0">{{ p.year }}</span>
+            <span class="proj-arrow" style="font-weight:700">↗</span>
           </button>
         </sc-for>
       </div>
@@ -188,7 +192,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 6px 12px">
         <span>// capture_00.img — hero</span><span>{{ active.title }}</span>
       </div>
-      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-hero" shape="rect" radius="0" placeholder="drag hero image here" style="display:block;width:100%;aspect-ratio:16/7" hint-size="100%,420px"></x-import>
+      <img src="{{ active.hero }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:76vh;width:auto;height:auto;background:#070b12">
     </div>
 
     <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px)">
@@ -202,18 +206,6 @@
             </li>
           </sc-for>
         </ul>
-
-        <div style="margin-top:44px;color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">// gallery</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
-          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
-            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture_01.img</div>
-            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-a" shape="rect" radius="0" placeholder="drag image" style="display:block;width:100%;aspect-ratio:4/3" hint-size="100%,180px"></x-import>
-          </div>
-          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
-            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture_02.img</div>
-            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shot-{{ active.id }}-b" shape="rect" radius="0" placeholder="drag image" style="display:block;width:100%;aspect-ratio:4/3" hint-size="100%,180px"></x-import>
-          </div>
-        </div>
       </div>
       <aside style="flex:1 1 220px;min-width:0;border:1px solid #1d2840;background:#0b1220;padding:24px;align-self:flex-start">
         <div style="display:flex;flex-direction:column;gap:22px">
@@ -237,6 +229,23 @@
       </aside>
     </div>
 
+    <sc-if value="{{ active.hasGallery }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:56px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px">
+        <span style="color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase">// gallery</span>
+        <span style="flex:1;height:1px;background:#1d2840"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start">
+        <sc-for list="{{ active.gallery }}" as="g" hint-placeholder-count="2">
+          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
+            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture.img</div>
+            <img src="{{ g }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:72vh;width:auto;height:auto;background:#070b12">
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
     <nav style="margin-top:64px;border-top:1px solid #1d2840;padding-top:24px;display:flex;justify-content:space-between;gap:16px;font-size:13px">
       <button onClick="{{ prevProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit" style-hover="color:var(--accent,#1c71d8)">← {{ prevTitle }}</button>
       <button onClick="{{ nextProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit;text-align:right" style-hover="color:var(--accent,#1c71d8)">{{ nextTitle }} →</button>
@@ -257,30 +266,35 @@ class Component extends DCLogic {
   state = { view: 'home', activeId: null, typed: '', flicker: false, clock: '' };
 
   PROJECTS = [
-    { id:'hexapod', idx:'01', title:'HANDOVER-ARM', sub:'Language-guided robotic arm that hands tools on verbal request', tags:'ROS2 · ACT · CV', year:'2025',
-      role:'Solo', stack:['Python',' ACT / LeRobot','OpenCV','Hugging Face'],
-      desc:'A robotic manipulator that listens to a spoken request, identifies the right object and the person asking, and hands it over — built to test whether imitation-learned manipulation holds up in live human-facing conditions rather than scripted demos. The interesting problem wasn\'t any single component but the coupling between them: a language request has to resolve to a target object, perception has to localize it, and the policy has to execute a handover that accounts for where the person actually is. Tying perception, language, and learned control into one loop that succeeds repeatably on real hardware was the core of the work.',
-      highlights:['Integrated an ACT (Action Chunking Transformer) policy via the Hugging Face / LeRobot framework for imitation-learned manipulation.','Computer-vision pipeline for user and object recognition, enabling response to multiple verbal queries.','Reached ~90% success rate across real-world handover tests.','Owned every layer: model integration, perception, hardware calibration, and iterative physical testing.'] },
-    
-      { id:'swarm', idx:'02', title:'GESTURE-DRIVE', sub:'Wearable gesture interface for accessible vehicle control', tags:'IMU · EMBEDDED · HAPTICS', year:'2024',
-      role:'Solo end to end', stack:['IMU Fusion','Embedded C','Gyroscope','Haptics','Kalman'],
-      desc:'A smartwatch-worn system that turns wrist motion into real-time vehicle control, with haptic warnings when the vehicle nears an obstacle. The design goal was accessibility — intuitive remote driving for people who can\'t use conventional controls, applicable to powered wheelchairs and industrial vehicles. The engineering challenge was making it trustworthy: raw IMU and gyroscope data is noisy, and a control interface a person relies on for movement can\'t lag or misread a gesture. That meant fusing the sensors into a clean motion signal and keeping the wireless control path low-latency enough to feel immediate.',
-      highlights:['Fused gyroscope and IMU data into a wireless, low-latency control loop.','Haptic feedback triggered on obstacle detection within 5 cm.','Validated in both simulation and real-world testing.'] },
-   
-      { id:'tactile', idx:'03', title:'ELASTIC-JOINT-CTRL', sub:'Impedance control of a series-elastic robot', tags:'Drake · PID · Python', year:'2026',
-      role:' MSc project', stack:['Drake','PID','Python'],
-      desc:'Controlling a manipulator with a physical spring in series at each joint. Elastic joints make a robot safer and more compliant for contact with people and the environment, but they\'re far harder to control — the spring decouples the motor from the link, so commanding the motor no longer directly commands the link, and the stored elastic energy wants to oscillate. The work centered on a cascaded double-PID architecture paired with impedance control: an inner loop regulating the motor/spring deflection and an outer loop shaping how the link responds, so the arm behaves like a tunable spring-damper rather than a stiff position servo. The payoff is a robot that can be commanded to a target and yield safely when it meets an external force, instead of fighting it.',
-      highlights:['Designed a cascaded double-PID controller — inner loop on spring deflection / motor state, outer loop on link position.',' Implemented impedance control to render a target stiffness and damping at the end effector, trading rigid tracking for safe compliance.','Tuned and validated the controller in simulation, analysing stability and the tracking-vs-compliance trade-off.'] },
-   
-      { id:'odom', idx:'04', title:'POMODORO-TIMER', sub:'Focus timer built from a repurposed printer ', tags:'HARDWARE-HACK · EMBEDDED', year:'2026',
-      role:'Team — hackathon', stack:['Hardware Hacking','Embedded','C++'],
-      desc:'Built at a King\'s College London Robotics & Electronics Societies hardware hackathon: stripping a discarded printer for its motors, mechanics and electronics and rebuilding them into a working Pomodoro focus timer. The fun was constraint-driven engineering — you don\'t get to pick your parts, you reverse-engineer what the printer gives you and design around it, all inside the hackathon clock. Took third place.',
-      highlights:['Reverse-engineered a printer\'s mechanics and drive electronics for reuse.','Repurposed the salvaged hardware into a functioning Pomodoro timer.','Delivered a working build under hackathon time pressure.','Third place winner.'] },
-   
-      { id:'crtsynth', idx:'05', title:'CRT-SYNTH', sub:'Generative art engine for vintage CRT displays', tags:'WEBGL · SHADERS', year:'2023',
-      role:'Creative Technologist', stack:['WebGL','GLSL','Web Audio','Raspberry Pi'],
-      desc:'A side project that got out of hand. CRT-SYNTH drives real cathode-ray tubes with audio-reactive generative shaders, embracing the bloom, the scanlines, and the phosphor decay instead of fighting them.\n\nThe aesthetic of this very site grew out of it.',
-      highlights:['Custom GLSL post-stack emulating phosphor persistence and beam bloom.','Audio-reactive field synthesis driven by live Web Audio analysis.','Runs headless on a Raspberry Pi feeding an analog CRT via composite.','Exhibited in two gallery installations.'] },
+    { id:'handover-arm', idx:'01', title:'HANDOVER-ARM', sub:'Language-guided robotic arm that hands over tools on spoken request', tags:'ROS2 · ACT · CV', year:'2025',
+      role:'Solo', stack:['Python','ACT / LeRobot','OpenCV','Hugging Face'], images:['images/handover-arm-1.png'],
+      desc:'A robotic manipulator that listens to a spoken request, identifies the right object and the person asking for it, and physically hands it over. It was built to test a specific question: whether imitation-learned manipulation holds up in live, human-facing conditions rather than scripted demos. The interesting problem wasn\'t any single component — it was the coupling between them. A language request has to resolve to a concrete target object, the perception layer has to localize that object in the scene, and the learned policy has to execute a handover that accounts for where the person actually is. Tying language, perception, and learned control into one closed loop that succeeds repeatably on physical hardware was the core of the work. The manipulation policy is an ACT (Action Chunking Transformer) model integrated through the Hugging Face / LeRobot framework, paired with a computer-vision pipeline for user and object recognition so the system can respond to multiple distinct verbal queries. I owned every layer end to end: model integration, perception, hardware calibration, and the iterative physical testing that took it from "works once" to "works reliably".',
+      highlights:['Integrated an ACT (Action Chunking Transformer) policy via the Hugging Face / LeRobot framework for imitation-learned manipulation.','Built a computer-vision pipeline for user and object recognition, enabling responses to multiple verbal queries.','Reached ~90% success rate across real-world handover tests.','Owned every layer: model integration, perception, hardware calibration, and iterative physical testing.'] },
+
+    { id:'3d-recon', idx:'02', title:'3D-RECON', sub:'Photographs to physics — reconstructing real objects as meshes a robot can touch', tags:'CV · SfM · ROS2', year:'2025',
+      role:'MSc coursework (Sensing & Perception)', stack:['Python','OpenCV','COLMAP','MeshLab','ROS 2','Gazebo'], images:['images/3d-recon-1.png','images/3d-recon-2.png','images/3d-recon-3.png'],
+      desc:'A complete pipeline that runs from raw photographs all the way to a robot arm making contact with a digitised version of a real object. It started from first principles: camera calibration from a 9×6 chessboard (frames streamed through a custom ROS node into OpenCV to recover the intrinsic matrix K), SIFT feature detection and FLANN matching with Lowe\'s ratio test for outlier rejection, then camera pose recovery through epipolar geometry — estimating the Essential matrix via RANSAC, decomposing it with SVD to get rotation and translation, and triangulating 3D points from the matched correspondences. The honest part of the project is where the in-house pipeline broke down: small, low-texture targets (a cereal box, a soup can, a jello box) simply didn\'t generate enough reliable features for clean geometry, even across trials spanning 40 to 700 photos. Rather than force it, I isolated the cause to feature density on the objects themselves and pivoted to COLMAP for robust dense reconstruction — global bundle adjustment, stereo matching, and Poisson surface reconstruction — producing watertight meshes cleaned up in MeshLab. The reconstructed mesh was then imported as a collision object into a Gazebo (Harmonic) + ROS 2 scene, where a UR5 arm pushed the box across the workspace through physical contact. Getting the two halves to coexist meant solving a ~10× mesh-scale mismatch and a controller-spawn configuration issue. Knowing when to reach for the right tool and scoping the manipulation cleanly (contact-based translation rather than overclaiming a full grasp-and-lift) was a deliberate engineering choice.',
+      highlights:['Implemented a full classical Structure-from-Motion pipeline from scratch: calibration, SIFT + FLANN matching, Essential-matrix pose recovery, and triangulation.','Diagnosed the in-house pipeline\'s limits on low-texture objects through systematic trials, then pivoted to COLMAP for robust dense reconstruction and watertight meshes.','Integrated the reconstructed mesh into a ROS 2 / Gazebo simulation with a UR5 arm, resolving mesh-scale and controller-configuration issues to achieve contact-based manipulation.','Spanned classical computer vision, photogrammetry, and ROS 2 robotics integration in one coherent workflow.'] },
+
+    { id:'elastic-joint', idx:'03', title:'ELASTIC-JOINT-CTRL', sub:'Cascaded compliant-joint control of a series-elastic manipulator on a contact task', tags:'Control · PID · Simulation', year:'2026',
+      role:'MSc coursework (Robot Dynamics & Control)', stack:['Python','Cascaded PID','Impedance control','Drake'], images:['images/elastic-joint-1.png','images/elastic-joint-2.png'],
+      desc:'Controlling a planar two-link arm in which each joint is not a rigid gearbox but a motor connected to its link through an elastic spring. That single design choice makes the system underactuated: you command the motor torque directly, but there\'s no control input on the link equation at all — the only way to move the link is to deflect the spring, and the stored elastic energy wants to oscillate. The task was a contact task: bring the end-effector to a wall, press with a controlled force, and draw a vertical ~50 cm line while maintaining contact. My solution was a cascaded compliant-joint controller split into two nested loops. The outer (link-side) loop runs PD with feedforward gravity compensation and folds in the Cartesian contact force through the Jacobian transpose, producing the spring torque the links need; that desired spring torque is converted into a target motor angle through the joint stiffness; and the inner (motor-side) loop drives the motor to that angle with its own PD-plus-feedforward law. The inner-loop gains are kept deliberately soft relative to the spring stiffness so as not to excite the spring-motor resonance — the classic bandwidth-separation rule. Proving stability of the full elastic system meant using singular perturbation (as stiffness → ∞ the arm collapses onto a rigid model), building an energy Lyapunov function from kinetic, elastic, and gravitational terms, leaning on the (Ṁ − 2C) skew-symmetry cancellation, and — because the derivative is only negative semi-definite — correctly invoking LaSalle\'s invariance principle to show the equilibrium is the unique invariant set. I also mapped the workspace regions where the system goes unstable (Jacobian singularities, ±200 Nm torque saturation, contact positive-feedback, and over-large spring deflections), mitigated each, ran a robustness test under changed plant parameters, and proposed physical-parameter improvements that drew a longer line with less wall displacement and no gain re-tuning.',
+      highlights:['Designed a cascaded double-PID controller — inner loop on motor state / spring deflection, outer loop on link position — to control an underactuated series-elastic arm.','Implemented impedance/interaction control via Jacobian-transpose contact force to press on a wall at a controlled force while drawing a vertical line.','Proved closed-loop asymptotic stability using singular perturbation, an energy Lyapunov function, and LaSalle\'s invariance principle.','Identified and mitigated four distinct instability regions, then improved performance by re-specifying plant parameters rather than re-tuning gains.'] },
+
+    { id:'gesture-drive', idx:'04', title:'GESTURE-DRIVE', sub:'Wearable gesture interface for accessible vehicle control, with a closed haptic loop', tags:'IMU · Embedded · PCB · Haptics', year:'2024',
+      role:'Solo, end to end', stack:['Embedded C/C++','ESP32','MPU6050','ESP-NOW','EasyEDA','Fusion 360'], images:['images/gesture-drive-1.png','images/gesture-drive-2.png','images/gesture-drive-3.png'],
+      desc:'A complete two-device robotics system that lets a user drive a small robotic car by tilting their wrist, with a bidirectional link that buzzes the wristband when the car detects an obstacle behind it. The motivation was accessibility: replacing joysticks and button panels with a natural gesture interface that could help people with mobility impairments operate mobility aids, or let operators control machinery remotely without overloading their visual attention. The wristband (an ESP32-C3 Mini, MPU6050 IMU, and coin haptic motor) captures orientation and streams it to the car (an ESP32 with a VL53L0X time-of-flight sensor and an L298N driving two DC motors) over ESP-NOW, Espressif\'s connectionless peer-to-peer protocol — no router, low latency, fully self-contained. On the firmware side I pulled quaternion data from the IMU\'s onboard DMP, converted it to Euler tilt angles, and mapped them to proportional motor commands with a dead zone to kill jitter; I filtered the noisy ToF readings with a moving-average window and throttled obstacle alerts to one every five seconds using non-blocking millis() timing so the control loop never stalls. The hardest engineering was power: a reverse-polarity mistake destroyed components early on, and then the L298N\'s onboard 5 V rail turned out to spike dangerously under varying motor load and cooked an ESP32 — which I diagnosed by isolating each subsystem and fixed by introducing a Y4183 buck regulator to cleanly separate the high-current motor circuit from the sensitive logic. To take the wristband from breadboard to wearable I designed a custom two-layer PCB in EasyEDA (USB-C programming/charging, BQ24090 LiPo charger, a TPS62162 buck chosen over an LDO for efficiency, differential-pair routing on the USB lines, a solid ground plane) and a parametric Fusion 360 enclosure printed in PLA with an Apple-Watch-strap mount. The breadboard prototype worked end to end — motion capture, low-latency control, real-time actuation, and obstacle-triggered haptics all closing the loop. The fabricated PCB didn\'t pass final bring-up: the battery-management IC overheated, pointing to a power-distribution fault that there wasn\'t time to respin. I keep that in the write-up deliberately — the systematic elimination, the thermal evidence, and the clear root-cause hypothesis are the engineering, even when the board didn\'t work.',
+      highlights:['Built a complete two-device system — wrist-worn controller and robotic car — communicating over low-latency ESP-NOW with a bidirectional haptic feedback loop.','Fused IMU/gyroscope data (quaternion → Euler) into proportional drive commands with dead-zone filtering and non-blocking alert throttling.','Diagnosed and fixed a destructive power fault: traced microcontroller failures to unstable motor-driver voltage spikes and re-architected the power tree with a dedicated buck regulator.','Designed a custom two-layer PCB (USB-C, LiPo charging, buck regulation, differential-pair routing) and a parametric 3D-printed wearable enclosure.','Validated the full concept on the breadboard prototype; documented the PCB\'s power-distribution failure with a systematic, evidence-based postmortem.'] },
+
+    { id:'solar-kitchen', idx:'05', title:'SOLAR-KITCHEN', sub:'Embedded control & sensing layer for an off-grid, solar-powered autonomous kitchen', tags:'Embedded · I2C · Raspberry Pi', year:'2026',
+      role:'Embedded & Hardware Integration Engineer (group)', stack:['Python','Raspberry Pi','I2C drivers','Flet GUI'], images:['images/solar-kitchen-1.jpg','images/solar-kitchen-2.jpg','images/solar-kitchen-3.png'],
+      desc:'A  100% solar-powered, off-grid autonomous kitchen aimed at low-income households in Sub-Saharan Africa, combining a photovoltaic energy-management system, an energy-aware meal-planning algorithm, and a robotic arm to cook staple dishes like fufu, jollof rice, and egusi stew from raw ingredients. My role was Embedded Systems and Hardware Integration Engineer — I built the part of the system that turns the optimised cooking plan into real hardware behaviour and presents it to the user. The controller is a Raspberry Pi 4, and a defining piece of my contribution is that I wrote every sensor driver from scratch in Python at the register level, with no external libraries, to minimise dependencies and keep full control of the I2C bus: a BH1750 ambient-light sensor used as a proxy for real-time solar availability, a BMP280 temperature/pressure sensor (with the manufacturer\'s compensation formulae implemented directly), and an HX711 load cell for ingredient weight (a custom driver handling clock-pulse generation and 24-bit acquisition over GPIO). I produced the electrical design and pin allocation — three sensors sharing a single I2C bus on two signal lines with 4.7 kΩ pull-ups, the official 7-inch DSI touch display, and the arm on USB — then validated every sensor against reference instruments and measured the system\'s baseline power draw to feed the energy-budgeting algorithm. On top of that I designed and implemented the full touch GUI in Flet, deliberately simple for users with varying technological literacy, including the energy-aware safety logic that greys out and blocks any recipe whose energy requirement exceeds the available solar-plus-battery supply so the system never starts a cook it can\'t finish. I also authored the system architecture and electrical diagrams, coordinated and reviewed the group portfolio, and wrote the individual sustainability, ethics, and risk report (SDG mapping, a life-cycle assessment, and an FMEA in IEEE format).',
+      highlights:['Wrote all three I2C sensor drivers (BH1750, BMP280, HX711) from scratch at the register level in Python — no external libraries — including a custom GPIO bit-banged 24-bit driver for the load cell.','Designed the complete electrical layout and pin allocation for the Raspberry Pi control unit, sharing a single I2C bus across three sensors with correct pull-up termination.','Validated every sensor against reference instruments and measured baseline system power draw to feed the energy-optimisation algorithm.','Built the full Flet touch GUI, including energy-aware safety logic that blocks cooks the battery can\'t complete.','Authored the architecture and electrical documentation and the individual sustainability/ethics/risk report (LCA, FMEA, IEEE format).'] },
+
+    { id:'pomodoro', idx:'06', title:'POMODORO-TIMER', sub:'A focus timer rebuilt from the guts of a discarded printer', tags:'Hardware Hack · Embedded · C++', year:'2026',
+      role:'Team — hackathon', stack:['Hardware hacking','Embedded','C++'], images:['images/pomodoro-1.jpeg','images/pomodoro-2.jpeg'],
+      desc:'A constraint-driven hardware build from a King\'s College London Robotics & Electronics Societies hackathon. The premise was simple and unforgiving: take a discarded printer, strip it for its motors, mechanics, and drive electronics, and turn that salvaged hardware into something new — in our case, a working Pomodoro focus timer. The fun of it is that you don\'t get to choose your components. You reverse-engineer what the printer actually gives you, characterise the motors and driver electronics, and design the build around those constraints, all inside the hackathon clock. We got a functioning timer out the other end and took third place.',
+      highlights:['Reverse-engineered a discarded printer\'s mechanics and drive electronics for reuse.','Repurposed the salvaged hardware into a functioning Pomodoro focus timer.','Delivered a working build under hackathon time pressure.','Third-place finish.'] },
   ];
 
   ROBOT = [
@@ -342,7 +356,8 @@ class Component extends DCLogic {
   renderVals() {
     const projects = this.PROJECTS.map(p => ({ ...p, onOpen: () => this.openProject(p.id) }));
     const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
-    const active = i >= 0 ? this.PROJECTS[i] : null;
+    const a = i >= 0 ? this.PROJECTS[i] : null;
+    const active = a ? { ...a, hero: a.images[0], gallery: a.images.slice(1), hasGallery: a.images.length > 1 } : null;
     const prev = i >= 0 ? this.PROJECTS[(i - 1 + this.PROJECTS.length) % this.PROJECTS.length] : null;
     const nextP = i >= 0 ? this.PROJECTS[(i + 1) % this.PROJECTS.length] : null;
     return {
