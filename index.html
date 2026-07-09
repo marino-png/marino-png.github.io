@@ -221,6 +221,12 @@
       </div>
       <aside style="flex:1 1 220px;min-width:0;border:1px solid #1d2840;background:#0b1220;padding:24px;align-self:flex-start">
         <div style="display:flex;flex-direction:column;gap:22px">
+          <sc-if value="{{ active.hasSideHero }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">// capture_00.img</div>
+            <img src="{{ active.hero }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:52vh;width:auto;height:auto;background:#070b12">
+          </div>
+          </sc-if>
           <div>
             <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">role</div>
             <div style="color:#eef3fb;font-size:14.5px">{{ active.role }}</div>
@@ -279,9 +285,9 @@ class Component extends DCLogic {
 
   PROJECTS = [
     { id:'kinova-teleop', idx:'01', title:'KINOVA-TELEOP', sub:'Haptic teleoperation of a Kinova Gen3 arm for non-technical operators — in progress', tags:'ROS2 · HAPTICS · MOVEIT', year:'2026',
-      role:'MSc dissertation — ongoing', stack:['ROS 2','MoveIt','Pinocchio','Stereo vision','Force sensing','Gazebo / RViz'], images:[],
-      desc:'My MSc dissertation, in progress until early August 2026: teleoperation of a Kinova Gen3 arm through a low-cost haptic controller designed for non-technical operators. Most teleoperation rigs assume a trained user and expensive input hardware; the aim here is to make driving an industrial arm cheap and intuitive enough that someone with no robotics background can do it. The system combines stereo vision and force sensing on the sensing side with MoveIt motion planning and Pinocchio dynamics on the control side, integrated in ROS 2 and validated in Gazebo/RViz. Physical hardware access is pending, so current development and validation run in simulation — no performance results are claimed yet; those arrive with the hardware phase.',
-      highlights:['Designing a low-cost haptic controller for non-technical operators to teleoperate a Kinova Gen3 arm, combining stereo vision and force sensing on the input side.','Building the control stack in ROS 2 — MoveIt motion planning plus Pinocchio dynamics — and validating it in Gazebo/RViz simulation ahead of hardware access.','In progress until early August 2026; physical hardware access pending, so no real-world performance results are claimed yet.'] },
+      role:'MSc dissertation — ongoing', stack:['ROS 2','MoveIt','Pinocchio','Stereo vision','Force sensing','Gazebo / RViz'], images:['images/kinova-teleop-1.jpg'], heroSide:true,
+      desc:'My MSc dissertation, in progress until early August 2026: teleoperation of a Kinova Gen3 arm through a low-cost haptic controller designed for non-technical operators. Most teleoperation rigs assume a trained user and expensive input hardware; the aim here is to make driving an industrial arm cheap and intuitive enough that someone with no robotics background can do it. The system combines stereo vision and force sensing on the sensing side with MoveIt motion planning and Pinocchio dynamics on the control side, integrated in ROS 2 and validated in Gazebo/RViz. Development so far has run in simulation; real-world testing is now being carried out on a Dobot Magician E6, a 6-DoF collaborative arm used as the physical testbed. No performance results are claimed yet — those arrive as the hardware phase progresses.',
+      highlights:['Designing a low-cost haptic controller for non-technical operators to teleoperate a Kinova Gen3 arm, combining stereo vision and force sensing on the input side.','Building the control stack in ROS 2 — MoveIt motion planning plus Pinocchio dynamics — and validating it in Gazebo/RViz simulation ahead of hardware access.','In progress until early August 2026; real-world testing underway on a Dobot Magician E6 (6-DoF collaborative arm) as the physical testbed — no performance results claimed yet.'] },
 
     { id:'handover-arm', idx:'02', title:'HANDOVER-ARM', sub:'Language-guided robotic arm that hands over tools on spoken request', tags:'ROS2 · ACT · CV', year:'2025',
       role:'Solo', stack:['Python','ACT / LeRobot','OpenCV','Hugging Face'], images:['images/handover-arm-1.png'],
@@ -381,7 +387,7 @@ class Component extends DCLogic {
     const projects = this.PROJECTS.map(p => ({ ...p, onOpen: () => this.openProject(p.id) }));
     const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
     const a = i >= 0 ? this.PROJECTS[i] : null;
-    const active = a ? { ...a, hero: a.images[0] ?? '', hasHero: a.images.length > 0, gallery: a.images.slice(1), hasGallery: a.images.length > 1 } : null;
+    const active = a ? { ...a, hero: a.images[0] ?? '', hasHero: a.images.length > 0 && !a.heroSide, hasSideHero: a.images.length > 0 && !!a.heroSide, gallery: a.images.slice(1), hasGallery: a.images.length > 1 } : null;
     const prev = i >= 0 ? this.PROJECTS[(i - 1 + this.PROJECTS.length) % this.PROJECTS.length] : null;
     const nextP = i >= 0 ? this.PROJECTS[(i + 1) % this.PROJECTS.length] : null;
     return {
