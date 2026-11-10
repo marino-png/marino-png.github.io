@@ -1,419 +1,81 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Marino Calcagni</title>
+<meta name="description" content="I build and debug complete robotic systems, from embedded sensing and hardware integration to ROS 2, perception and control.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!-- Apply the saved colour theme before the page is drawn (avoids a flash of the wrong colours). -->
+<script>try { document.documentElement.dataset.theme = localStorage.theme || 'dark'; } catch (e) {}</script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:#070b12}
-  body{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:#aeb9cc;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--accent,#1c71d8);color:#070b12}
-  a{color:inherit;text-decoration:none}
-  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  @keyframes scan{0%{background-position:0 0}100%{background-position:0 -800px}}
-  @keyframes crtOn{
-    0%{opacity:0;transform:scale(1,1);background:rgba(28,113,216,0)}
-    6%{opacity:1;transform:scale(1.25,0.004);background:rgba(255,255,255,0.95)}
-    16%{opacity:1;transform:scale(1,1);background:rgba(28,113,216,0.10)}
-    20%{opacity:.2}
-    28%{opacity:.85}
-    40%{opacity:.1}
-    55%{opacity:.6}
-    100%{opacity:0}
-  }
-  .proj-row{display:grid;grid-template-columns:3ch minmax(0,1.3fr) minmax(0,2fr) minmax(0,1fr) 5ch 1.5ch;align-items:center;gap:10px 22px}
-  .proj-year{text-align:right}
-  @media(max-width:820px){
-    .proj-row{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-    .proj-year{text-align:left}
-    .proj-arrow{display:none}
-  }
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px,rgba(0,0,0,0) 4px);
-    opacity:.55;mix-blend-mode:multiply}
-</style>
-</helmet>
-<div style="--accent: {{ accent }};min-height:100vh;position:relative;overflow-x:hidden">
 
-  <header style="position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(7,11,18,.82);backdrop-filter:blur(6px);border-bottom:1px solid #1d2840;font-size:12px;letter-spacing:.04em">
-    <div style="display:flex;align-items:center;gap:10px;text-transform:uppercase">
-      <span style="width:8px;height:8px;background:var(--accent,#1c71d8);display:inline-block;animation:blink 1.4s step-end infinite;box-shadow:0 0 8px var(--accent,#1c71d8)"></span>
-      <span style="color:#dfe8f5;font-weight:700">marino_systems</span>
-      <span style="color:#5a6b82">// robotics_eng</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:20px;color:#5a6b82">
-      <a onClick="{{ navAbout }}" style="text-transform:uppercase;cursor:pointer" style-hover="color:var(--accent,#1c71d8)">about</a>
-      <a onClick="{{ navProjects }}" style="text-transform:uppercase;cursor:pointer" style-hover="color:var(--accent,#1c71d8)">projects</a>
-      <a onClick="{{ navContact }}" style="text-transform:uppercase;cursor:pointer" style-hover="color:var(--accent,#1c71d8)">contact</a>
-      <span style="color:#aeb9cc">{{ clock }}</span>
-    </div>
+<!-- The whole site is one "terminal window". -->
+<div class="window">
+
+  <!-- Title bar: decorative dots + window title -->
+  <header class="titlebar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="title">marino@portfolio: ~</span>
   </header>
 
-  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-  <main style="padding:0 clamp(16px,4vw,48px)">
+  <!-- Command bar: every command is also a button, so nobody has to type.
+       data-cmd is the command that the button runs. -->
+  <nav class="cmdbar" aria-label="Commands">
+    <button data-cmd="help">help</button>
+    <button data-cmd="about">about</button>
+    <button data-cmd="skills">skills</button>
+    <button data-cmd="projects">projects</button>
+    <button data-cmd="contact">contact</button>
+    <button data-cmd="theme">theme</button>
+    <button data-cmd="clear">clear</button>
+  </nav>
 
-    <!-- HERO -->
-    <section style="min-height:100vh;display:flex;align-items:center;padding-top:72px;padding-bottom:48px">
-      <div style="width:100%;display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,48px);align-items:center">
-        <div style="flex:1 1 300px;min-width:0">
-          <div style="color:#5a6b82;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">┌─ identity ──────────────</div>
-          <h1 style="margin:0;font-weight:800;line-height:.96;letter-spacing:-.02em;font-size:clamp(2.6rem,8.5vw,6.5rem);color:#eef3fb;text-wrap:balance">{{ name }}</h1>
-          <div style="margin-top:18px;display:flex;align-items:flex-start;gap:10px;font-size:clamp(.95rem,1.6vw,1.25rem);line-height:1.55;color:#aeb9cc;max-width:46ch">
-            <span style="color:var(--accent,#1c71d8);flex:none">&gt;</span>
-            <span>{{ typed }}<span style="display:inline-block;width:.62ch;height:1.05em;transform:translateY(.16em);background:var(--accent,#1c71d8);margin-left:2px;animation:blink 1s step-end infinite;box-shadow:0 0 10px var(--accent,#1c71d8)"></span></span>
-          </div>
-          <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12px;letter-spacing:.06em;color:#5a6b82;text-transform:uppercase">
-            <span><span style="color: var(--accent,#1c71d8);">◍</span> loc: LONDON, UK</span>
-            
-            <span><span style="color:var(--accent,#1c71d8)">◍</span> status: open to collab</span>
-          </div>
-        </div>
-        <div style="flex:1 1 460px;min-width:0;container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:26px">
-          <pre aria-hidden="true" style="margin:0;color:#5b79ab;font-size:min(3.7cqi,24px);line-height:1.16;letter-spacing:0;text-shadow:0 0 10px rgba(91,121,171,.5);white-space:pre">            ╭────────────────────────╮
-            │ ╭────────────────────╮ │
-            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │ ╭─╮
-            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │─┤R│
-            │ │   <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>          <span style="color:var(--accent,#1c71d8);text-shadow:0 0 16px var(--accent,#1c71d8),0 0 6px var(--accent,#1c71d8)">██</span>   │ │ ╰─╯
-            │ ╰────────────────────╯ │
-            ╰───────────┬────────────╯
-                        │
-               ╭────────┴────────╮
-       ◢█◣     │                 │   ╭───╮
-       ╱ ╲─────┤   ‹ ROBO·OS ›   ├───┤ ◉ │
-       ╲█╱     │     ▮  ▮  ▮     │   ╰───╯
-               ╰────────┬────────╯
-            ╔═══════════╧═════════╗
-            ║   ◯      ◯      ◯   ║
-            ╚═════════════════════╝
-        ─────────────────────────────────</pre>
-          <div style="width:100%;max-width:360px;border:1px solid #1d2840;background:#0b1220;padding:16px 18px;font-size:12px;letter-spacing:.02em">
-            <div style="display:flex;justify-content:space-between;color:#5a6b82;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px">
-              <span style="white-space:nowrap">sys//diagnostic</span><span style="color:var(--accent,#1c71d8);white-space:nowrap">● live</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:9px">
-              <div style="display:flex;align-items:baseline;gap:8px">
-                <span style="color:#8294ad;white-space:nowrap">boot sequence</span>
-                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
-                <span style="color:#7fae8a">DONE</span>
-              </div>
-              <div style="display:flex;align-items:baseline;gap:8px">
-                <span style="color:#8294ad;white-space:nowrap">servo calibration</span>
-                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
-                <span style="color:#7fae8a">100%</span>
-              </div>
-              <div style="display:flex;align-items:baseline;gap:8px">
-                <span style="color:#8294ad;white-space:nowrap">vision array</span>
-                <span style="flex:1;border-bottom:1px dotted #2c3c5c;transform:translateY(-3px)"></span>
-                <span style="color:#7fae8a">ONLINE</span>
-              </div>
-            </div>
-            <div style="margin-top:16px">
-              <div style="display:flex;justify-content:space-between;color:#8294ad;margin-bottom:7px">
-                <span style="white-space:nowrap">task load</span><span style="color:var(--accent,#1c71d8)">70%</span>
-              </div>
-              <div style="display:flex;gap:3px;font-family:inherit;color:var(--accent,#1c71d8);letter-spacing:1px">▓▓▓▓▓▓▓<span style="color:#1d2840">░░░</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- Shown only if the visitor's browser has JavaScript turned off. -->
+  <noscript><p style="padding:0 14px">This site is an interactive terminal and needs JavaScript. You can still reach me at <a href="mailto:marino@calcagni.eu">marino@calcagni.eu</a>.</p></noscript>
 
-    <!-- ABOUT -->
-    <section id="about" style="padding:72px 0;border-top:1px solid #1d2840">
-      <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:36px">
-        <span style="color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.1em">02</span>
-        <h2 style="margin:0;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#eef3fb;letter-spacing:.02em">// about.txt</h2>
-        <span style="flex:1;height:1px;background:#1d2840"></span>
-      </div>
-      <p style="max-width:70ch;font-size:clamp(.95rem,1.5vw,1.15rem);line-height:1.7;color:#aeb9cc;margin:0 0 44px">
-       I build and debug complete robotic systems — embedded sensing, hardware integration, ROS 2, perception, and control. I'm as comfortable writing register-level I2C sensor drivers and tracing a power fault on a breadboard as I am proving controller stability or integrating an imitation-learning policy on real hardware. I'm completing an MSc in Robotics at King's College London (2026), after a First-Class BEng in Computer Systems Engineering and Robotics at London Metropolitan University. Bilingual in Italian and English; Student Ambassador since 2023, delivering technical masterclasses and speaking to audiences of 50+.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
-        <sc-for list="{{ skills }}" as="col" hint-placeholder-count="3">
-          <div style="border:1px solid #1d2840;background:#0b1220;padding:20px 22px">
-            <div style="display:flex;justify-content:space-between;align-items:center;color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.08em;margin-bottom:16px;text-transform:uppercase">
-              <span>{{ col.head }}</span><span style="color:#2c3c5c">[{{ col.count }}]</span>
-            </div>
-            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px">
-              <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="5">
-                <li style="display:flex;gap:10px;font-size:13.5px;color:#aeb9cc;line-height:1.4">
-                  <span style="color:#3f5a86;flex:none">→</span><span>{{ it }}</span>
-                </li>
-              </sc-for>
-            </ul>
-          </div>
-        </sc-for>
-      </div>
-    </section>
+  <main class="screen" id="screen">
 
-    <!-- PROJECTS -->
-    <section id="projects" style="padding:72px 0 110px;border-top:1px solid #1d2840">
-      <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:14px">
-        <span style="color:var(--accent,#1c71d8);font-weight:700;font-size:13px;letter-spacing:.1em">03</span>
-        <h2 style="margin:0;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#eef3fb;letter-spacing:.02em">// projects.dir</h2>
-        <span style="flex:1;height:1px;background:#1d2840"></span>
-        <span style="color:#5a6b82;font-size:12px">{{ projectCount }} entries</span>
-      </div>
-      <div style="border:1px solid #1d2840">
-        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
-          <button onClick="{{ p.onOpen }}" class="proj-row" style="appearance:none;cursor:pointer;text-align:left;width:100%;background:transparent;border:none;border-top:1px solid #141d30;color:inherit;font:inherit;padding:22px clamp(16px,3vw,32px);transition:background .12s,color .12s" style-hover="background:#0d1626;color:var(--accent,#1c71d8)">
-            <span class="proj-idx" style="color:#3f5a86;font-weight:700;font-size:13px;min-width:0">{{ p.idx }}</span>
-            <span class="proj-title" style="font-weight:700;font-size:clamp(1.05rem,2.4vw,1.55rem);letter-spacing:.01em;min-width:0">{{ p.title }}</span>
-            <span class="proj-sub" style="color:#8294ad;font-size:13px;min-width:0">{{ p.sub }}</span>
-            <span class="proj-tags" style="color:#5a6b82;font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-width:0">{{ p.tags }}</span>
-            <span class="proj-year" style="color:#5a6b82;font-size:13px;min-width:0">{{ p.year }}</span>
-            <span class="proj-arrow" style="font-weight:700">↗</span>
-          </button>
-        </sc-for>
-      </div>
-      <div id="contact" style="margin-top:48px;border-top:1px solid #1d2840;padding-top:26px">
-        <div style="color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">// contact</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px 32px;font-size:13px;letter-spacing:.04em;color:#aeb9cc">
-          <span><span style="color:var(--accent,#1c71d8)">◍</span> London, UK</span>
-          <a href="mailto:marino@calcagni.eu" style-hover="color:var(--accent,#1c71d8)">marino@calcagni.eu</a>
-          <a href="tel:+447442824434" style-hover="color:var(--accent,#1c71d8)">+44 7442 824434</a>
-          <a href="https://linkedin.com/in/marino-calcagni" target="_blank" rel="noopener" style-hover="color:var(--accent,#1c71d8)">linkedin.com/in/marino-calcagni</a>
+    <!-- Everything the terminal "prints" goes in here. -->
+    <div id="output" role="log" aria-live="polite">
+
+      <!-- Welcome block: intro text on the left, name banner on the right. -->
+      <section class="welcome">
+        <div class="welcome-text">
+          <h1 class="sr-only">Marino Calcagni</h1>
+          <p><span class="accent">&gt;</span> <span id="subtitle">I build and debug complete robotic systems, from embedded sensing and hardware integration to ROS 2, perception and control.</span></p>
+          <p class="dim"><span class="accent">◍</span> status: open to collab</p>
+          <p class="dim">Type 'help' or click a command above.</p>
         </div>
-      </div>
-      <div style="margin-top:32px;color:#2c3c5c;font-size:11px;letter-spacing:.06em">— EOF — © {{ name }} // compiled in monospace</div>
-    </section>
+        <!-- Name banner. Generated once with: npx figlet-cli -f "ANSI Shadow" MARINO
+             It is static text; the spaces matter, so don't re-indent it.
+             Hidden from screen readers because the <h1> already says the name. -->
+        <div class="welcome-banner">
+<pre aria-hidden="true">
+███╗   ███╗ █████╗ ██████╗ ██╗███╗   ██╗ ██████╗
+████╗ ████║██╔══██╗██╔══██╗██║████╗  ██║██╔═══██╗
+██╔████╔██║███████║██████╔╝██║██╔██╗ ██║██║   ██║
+██║╚██╔╝██║██╔══██║██╔══██╗██║██║╚██╗██║██║   ██║
+██║ ╚═╝ ██║██║  ██║██║  ██║██║██║ ╚████║╚██████╔╝
+╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝ ╚═════╝
+</pre>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- The prompt line where commands are typed. -->
+    <form class="prompt" id="prompt" autocomplete="off">
+      <label for="cmd">marino@portfolio:~$</label>
+      <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Type a command">
+    </form>
 
   </main>
-  </sc-if>
-
-  <!-- PROJECT DETAIL -->
-  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
-  <main style="padding:96px clamp(16px,4vw,48px) 110px;min-height:100vh">
-    <button onClick="{{ goHome }}" style="appearance:none;cursor:pointer;background:transparent;border:1px solid #1d2840;color:#aeb9cc;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;display:inline-flex;gap:8px;align-items:center;margin-bottom:40px" style-hover="border-color:var(--accent,#1c71d8);color:var(--accent,#1c71d8)">← cd ../projects</button>
-
-    <div style="color:#5a6b82;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px">┌─ project {{ active.idx }} ──────────────</div>
-    <h1 style="margin:0;font-weight:800;font-size:clamp(2.2rem,7vw,5rem);line-height:1;letter-spacing:-.02em;color:#eef3fb">{{ active.title }}</h1>
-    <p style="margin:18px 0 0;font-size:clamp(1rem,1.8vw,1.3rem);color:var(--accent,#1c71d8)">{{ active.sub }}</p>
-
-    <sc-if value="{{ active.hasHero }}" hint-placeholder-val="{{ true }}">
-    <div style="margin-top:40px;border:1px solid #1d2840;background:#0b1220;padding:10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 6px 12px">
-        <span>// capture_00.img — hero</span><span>{{ active.title }}</span>
-      </div>
-      <img src="{{ active.hero }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:76vh;width:auto;height:auto;background:#070b12">
-    </div>
-    </sc-if>
-
-    <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px)">
-      <div style="flex:2 1 420px;min-width:0">
-        <p style="font-size:clamp(.95rem,1.5vw,1.12rem);line-height:1.75;color:#bcc7d8;max-width:64ch;margin:0 0 36px;white-space:pre-line">{{ active.desc }}</p>
-        <div style="color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px">// build_log</div>
-        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
-          <sc-for list="{{ active.highlights }}" as="h" hint-placeholder-count="4">
-            <li style="display:flex;gap:12px;font-size:14.5px;line-height:1.55;color:#aeb9cc;border-left:2px solid #1d2840;padding-left:16px">
-              <span style="color:var(--accent,#1c71d8);flex:none">+</span><span>{{ h }}</span>
-            </li>
-          </sc-for>
-        </ul>
-      </div>
-      <aside style="flex:1 1 220px;min-width:0;border:1px solid #1d2840;background:#0b1220;padding:24px;align-self:flex-start">
-        <div style="display:flex;flex-direction:column;gap:22px">
-          <sc-if value="{{ active.hasSideHero }}" hint-placeholder-val="{{ false }}">
-          <div>
-            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">// capture_00.img</div>
-            <img src="{{ active.hero }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:52vh;width:auto;height:auto;background:#070b12">
-          </div>
-          </sc-if>
-          <div>
-            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">role</div>
-            <div style="color:#eef3fb;font-size:14.5px">{{ active.role }}</div>
-          </div>
-          <div>
-            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">year</div>
-            <div style="color:#eef3fb;font-size:14.5px">{{ active.year }}</div>
-          </div>
-          <div>
-            <div style="color:#5a6b82;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">stack</div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px">
-              <sc-for list="{{ active.stack }}" as="s" hint-placeholder-count="5">
-                <span style="border:1px solid #25344f;color:#aeb9cc;font-size:12px;padding:4px 9px">{{ s }}</span>
-              </sc-for>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <sc-if value="{{ active.hasGallery }}" hint-placeholder-val="{{ true }}">
-    <div style="margin-top:56px">
-      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px">
-        <span style="color:#5a6b82;font-size:13px;letter-spacing:.08em;text-transform:uppercase">// gallery</span>
-        <span style="flex:1;height:1px;background:#1d2840"></span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start">
-        <sc-for list="{{ active.gallery }}" as="g" hint-placeholder-count="2">
-          <div style="border:1px solid #1d2840;background:#0b1220;padding:8px">
-            <div style="color:#5a6b82;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px 8px">// capture.img</div>
-            <img src="{{ g }}" alt="{{ active.title }}" style="display:block;margin:0 auto;max-width:100%;max-height:72vh;width:auto;height:auto;background:#070b12">
-          </div>
-        </sc-for>
-      </div>
-    </div>
-    </sc-if>
-
-    <nav style="margin-top:64px;border-top:1px solid #1d2840;padding-top:24px;display:flex;justify-content:space-between;gap:16px;font-size:13px">
-      <button onClick="{{ prevProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit" style-hover="color:var(--accent,#1c71d8)">← {{ prevTitle }}</button>
-      <button onClick="{{ nextProject }}" style="appearance:none;cursor:pointer;background:transparent;border:none;color:#5a6b82;font:inherit;text-align:right" style-hover="color:var(--accent,#1c71d8)">{{ nextTitle }} →</button>
-    </nav>
-  </main>
-  </sc-if>
-
-  <!-- CRT FLICKER OVERLAY -->
-  <sc-if value="{{ flicker }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:55;pointer-events:none;animation:crtOn .62s steps(60) forwards;background:rgba(28,113,216,.08);mix-blend-mode:screen"></div>
-    <div style="position:fixed;inset:0;z-index:54;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,.5) 2px,rgba(0,0,0,0) 3px);opacity:.5;animation:scan .5s linear"></div>
-  </sc-if>
-
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1c71d8&quot;},&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Marino Calcagni&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;I build and debug complete robotic systems, from embedded sensing and hardware integration to ROS 2, perception and control.&quot;}}">
-class Component extends DCLogic {
-  state = { view: 'home', activeId: null, typed: '', flicker: false, clock: '' };
 
-  PROJECTS = [
-    { id:'kinova-teleop', idx:'01', title:'KINOVA-TELEOP', sub:'Haptic teleoperation of a Kinova Gen3 arm for non-technical operators — in progress', tags:'ROS2 · HAPTICS · MOVEIT', year:'2026',
-      role:'MSc dissertation — ongoing', stack:['ROS 2','MoveIt','Pinocchio','Stereo vision','Force sensing','Gazebo / RViz'], images:['images/kinova-teleop-1.jpg'], heroSide:true,
-      desc:'My MSc dissertation, in progress until early August 2026: teleoperation of a Kinova Gen3 arm through a low-cost haptic controller designed for non-technical operators. Most teleoperation rigs assume a trained user and expensive input hardware; the aim here is to make driving an industrial arm cheap and intuitive enough that someone with no robotics background can do it. The system combines stereo vision and force sensing on the sensing side with MoveIt motion planning and Pinocchio dynamics on the control side, integrated in ROS 2 and validated in Gazebo/RViz. Development so far has run in simulation; real-world testing is now being carried out on a Dobot Magician E6, a 6-DoF collaborative arm used as the physical testbed. No performance results are claimed yet — those arrive as the hardware phase progresses.',
-      highlights:['Designing a low-cost haptic controller for non-technical operators to teleoperate a Kinova Gen3 arm, combining stereo vision and force sensing on the input side.','Building the control stack in ROS 2 — MoveIt motion planning plus Pinocchio dynamics — and validating it in Gazebo/RViz simulation ahead of hardware access.','In progress until early August 2026; real-world testing underway on a Dobot Magician E6 (6-DoF collaborative arm) as the physical testbed — no performance results claimed yet.'] },
-
-    { id:'handover-arm', idx:'02', title:'HANDOVER-ARM', sub:'Language-guided robotic arm that hands over tools on spoken request', tags:'ROS2 · ACT · CV', year:'2025',
-      role:'Solo', stack:['Python','ACT / LeRobot','OpenCV','Hugging Face'], images:['images/handover-arm-1.png'],
-      desc:'A robotic manipulator that listens to a spoken request, identifies the right object and the person asking for it, and hands it over — fully automatically. It was built to test a specific question: whether imitation-learned manipulation holds up in live, human-facing conditions rather than scripted demos. The interesting problem wasn\'t any single component — it was the coupling between them. A verbal request has to resolve to a concrete target object, the perception layer has to localise that object and recognise the user, and the learned policy has to execute a handover that accounts for where the person actually is. The manipulation policy is an ACT (Action Chunking Transformer) model — imitation learning by behaviour cloning — integrated through the Hugging Face LeRobot framework, paired with a computer-vision pipeline for user and object recognition so the system responds to multiple distinct verbal query types. I owned every layer end to end: model integration, perception, hardware calibration, and the iterative physical testing that produced a 90% success rate in real-world handover tests.',
-      highlights:['Integrated an ACT imitation-learning policy (behaviour cloning) through the Hugging Face LeRobot framework, executing fully automatic tool handovers triggered by verbal requests.','Built a computer-vision pipeline for user and object recognition, resolving multiple distinct verbal query types to concrete handover targets in the scene.','Achieved a 90% success rate in real-world handover tests through iterative hardware calibration and physical testing of the full language–perception–control loop.'] },
-
-    { id:'3d-recon', idx:'03', title:'3D-RECON', sub:'Photographs to physics — reconstructing real objects as meshes a robot can touch', tags:'CV · SfM · ROS2', year:'2025',
-      role:'MSc coursework (Sensing & Perception)', stack:['Python','OpenCV','COLMAP','MeshLab','ROS 2','Gazebo'], images:['images/3d-recon-1.png','images/3d-recon-2.png','images/3d-recon-3.png'],
-      desc:'A complete pipeline that runs from raw photographs all the way to a robot arm making contact with a digitised version of a real object. It started from first principles: camera calibration from a 9×6 chessboard video (frames streamed through a custom ROS node into OpenCV\'s calibrator to recover the intrinsic matrix K), SIFT feature detection and FLANN matching with Lowe\'s ratio test — yielding anywhere from 70 to 2,000 keypoints per image depending on texture — then camera pose recovery through epipolar geometry: estimating the Essential matrix via RANSAC, decomposing it with SVD, and triangulating 3D points via the projection P = K[R|t]. The honest part of the project is where the in-house pipeline broke down: small, low-texture targets (a cereal box, a soup can, a jello box) never produced meshable geometry, even across datasets spanning 40 to 700 photos. The SfM ran end-to-end; I isolated the bottleneck to feature density on the objects themselves, not the algorithm, and pivoted to COLMAP for robust dense reconstruction — global bundle adjustment, dense stereo, and Poisson surface reconstruction — producing watertight meshes cleaned up in MeshLab. The reconstructed mesh was then imported into a Gazebo Harmonic + ROS 2 scene, where a UR5 arm pushed the object across the workspace through physical contact. Getting the two halves to coexist meant correcting a ~10× mesh-scale mismatch on import and fixing controller spawning by loading the UR5 from the correct ROS package. Full grasp-and-lift was deliberately scoped out — contact-based pushing was the target, and it worked.',
-      highlights:['Implemented classical Structure-from-Motion from scratch: chessboard calibration through a custom ROS node, SIFT + FLANN matching with Lowe\'s ratio test (70–2,000 keypoints per image), Essential-matrix pose recovery, and linear triangulation.','Diagnosed why 40–700-photo datasets of low-texture objects never produced meshable geometry, isolated the bottleneck to feature density rather than the algorithm, and pivoted to COLMAP for watertight meshes.','Integrated the reconstructed mesh into Gazebo Harmonic + ROS 2, corrected a ~10× mesh-scale mismatch on import, and fixed controller spawning — achieving contact-based pushing of the object with a UR5.','Scoped manipulation deliberately: contact-based pushing was the goal; full grasp-and-lift was excluded from scope and is stated as such.'] },
-
-    { id:'elastic-joint', idx:'04', title:'ELASTIC-JOINT-CTRL', sub:'Cascaded compliant-joint control of a series-elastic manipulator on a contact task', tags:'Control · Stability · Simulation', year:'2026',
-      role:'MSc coursework (Robot Dynamics & Control)', stack:['Python','Cascaded PD control','Impedance control','Lyapunov stability'], images:['images/elastic-joint-1.png','images/elastic-joint-2.png'],
-      desc:'Controlling a planar two-link arm in which each joint is not a rigid gearbox but a motor connected to its link through an elastic spring. That single design choice makes the system underactuated: you command the motor torque directly, but there\'s no control input on the link equation at all — the only way to move the link is to deflect the spring, and the stored elastic energy wants to oscillate. The task was a contact task: bring the end-effector to a wall, press with a regulated 15 N contact force, and draw a vertical ~50 cm line while maintaining contact, following a smoothstep-blended four-phase trajectory. My solution was a cascaded compliant-joint controller split into two nested loops. The outer (link-side) loop runs PD with feedforward gravity compensation and folds in the Cartesian contact force through the Jacobian transpose, producing the spring torque the links need; that desired spring torque is converted into a target motor angle through the joint stiffness; and the inner (motor-side) loop drives the motor to that angle with its own PD-plus-feedforward law. The inner-loop gains are kept deliberately soft relative to the spring stiffness so as not to excite the spring-motor resonance — the classic bandwidth-separation rule. Proving stability of the full elastic system meant using singular perturbation (as stiffness → ∞ the arm collapses onto a rigid model), building an energy Lyapunov function from kinetic, elastic, and gravitational terms, leaning on the (Ṁ − 2C) skew-symmetry cancellation, and — because the derivative is only negative semi-definite — correctly invoking LaSalle\'s invariance principle to show the equilibrium is the unique invariant set. I also mapped the workspace regions where the system goes unstable (Jacobian singularities, ±200 Nm torque saturation, contact positive-feedback, and over-large spring deflections), mitigated each, ran a robustness test under changed plant parameters, and proposed physical-parameter improvements that drew a longer line with less wall displacement and no gain re-tuning.',
-      highlights:['Designed a cascaded compliant-joint controller for an underactuated 2-DoF elastic-joint arm: outer link-side PD with gravity compensation, inner motor-side PD with feedforward, gains bandwidth-separated to avoid spring resonance.','Implemented interaction control via Jacobian-transpose contact force, drawing a ~50 cm vertical line under a regulated 15 N force with a smoothstep-blended four-phase trajectory.','Proved closed-loop asymptotic stability of the elastic system using singular perturbation, an energy-based Lyapunov function, and LaSalle\'s invariance principle.','Managed Jacobian singularities, ±200 Nm torque saturation, and contact instability; verified robustness under changed stiffness and link lengths without re-tuning, then proposed stiffer springs and lighter links that reduced wall displacement.'] },
-
-    { id:'gesture-drive', idx:'05', title:'GESTURE-DRIVE', sub:'Wearable gesture interface for accessible vehicle control, with a closed haptic loop', tags:'IMU · Embedded · PCB · Haptics', year:'2024',
-      role:'Solo, end to end (BEng final-year project)', stack:['Embedded C/C++','ESP32','MPU6050','ESP-NOW','EasyEDA','Fusion 360'], images:['images/gesture-drive-1.png','images/gesture-drive-2.png','images/gesture-drive-3.png'],
-      desc:'A complete two-device robotics system that lets a user drive a small robotic car by tilting their wrist, with a bidirectional link that buzzes the wristband when the car detects an obstacle behind it. The motivation was accessibility: replacing joysticks and button panels with a natural gesture interface that could help people with mobility impairments operate mobility aids, or let operators control machinery remotely without overloading their visual attention. The wristband (an ESP32-C3 wristband with an MPU6050 IMU and coin haptic motor) streams orientation to the car (an ESP32 with a VL53L0X rear time-of-flight sensor and an L298N driving two DC motors) over ESP-NOW, Espressif\'s connectionless peer-to-peer protocol — no router, low latency, fully self-contained. On the firmware side I pulled quaternion data from the IMU\'s onboard DMP and wrote a custom quaternion-to-Euler conversion; testing showed the useful control axes were Z (forward/back) and Y (left/right) tilt, not the X/Y pair I had assumed. Wrist angles across −180°..180° map proportionally to 0–255 PWM with a dead zone to prevent jitter. The rear ToF sensing had its own debugging arc: readings were garbage until I traced it to a wrong-library issue (a VL53L1X lookalike), then stabilised them with a 5-sample moving average and a 50 mm alert threshold, throttling alerts to one per 5 s with non-blocking millis() timing so the ESP-NOW channel never floods. Alerts fire the coin motor through an NPN transistor with a flyback diode — a 500 ms pulse with cooldown, also non-blocking. The hardest engineering was power: a reverse-polarity wiring mistake destroyed components early on (an expensive lesson), and later the ESP32 failed under motor load. I isolated the cause to unstable voltage spikes on the L298N\'s nominal 5 V rail and redesigned the power architecture around a dedicated Y4183 buck regulator, separating the high-current motor circuit from the logic — giving stable operation of the full breadboard prototype. To take the wristband from breadboard to wearable I designed a custom 3.2 × 4.5 cm two-layer PCB in EasyEDA — an ESP32-C3 Mini (chosen over the ESP32-S3 for footprint and built-in USB), USB-C with CC1/CC2 pulled to ground via 5.1 kΩ and differential-pair D+/D− routing, a BQ24090 LiPo charger, a TPS62162 buck chosen over a TPS79533 LDO for efficiency, a hardware power switch, and a full ground plane — plus a parametric Fusion 360 enclosure (~40 × 50 × 15 mm, second iteration for fit) printed in PLA with an Apple-Watch-strap locking mechanism. The breadboard prototype worked end to end — motion capture, proportional control, real-time actuation, and obstacle-triggered haptics all closing the loop. The fabricated PCB failed bring-up: no USB enumeration, and thermal inspection showed the BQ2409 charging IC overheating, pointing to a power-distribution/layout fault. A board revision was defined, but timelines prevented refabrication. I keep that in the write-up deliberately — the systematic elimination, the thermal evidence, and the clear root-cause hypothesis are the engineering, even when the board didn\'t work.',
-      highlights:['Built a bidirectional two-device system — ESP32-C3 wristband and ESP32 car — over connectionless ESP-NOW, with proportional control mapping −180°..180° wrist tilt to 0–255 PWM through a jitter-killing dead zone.','Wrote a custom quaternion-to-Euler conversion from the MPU6050\'s DMP output and established through testing that Z and Y tilt — not the assumed X/Y — were the useful control axes.','Diagnosed an ESP32 failure under motor load, isolated unstable voltage spikes on the L298N\'s nominal 5 V rail, and redesigned the power architecture with a dedicated Y4183 buck regulator — achieving stable end-to-end breadboard operation.','Fixed a wrong-library fault on the VL53L0X rear sensor, stabilised readings with a 5-sample moving average and 50 mm alert threshold, and throttled alerts to one per 5 s with non-blocking millis() timing.','Designed a 3.2 × 4.5 cm two-layer PCB in EasyEDA (USB-C with differential-pair routing, BQ24090 LiPo charging, TPS62162 buck over LDO for efficiency) and a Fusion 360 wearable enclosure with an Apple-Watch-strap mount.','Honest postmortem: the fabricated PCB failed bring-up — no USB enumeration, charging IC overheating pointing to a power-distribution fault; defined a board revision but timelines prevented refabrication.'] },
-
-    { id:'solar-kitchen', idx:'06', title:'SOLAR-KITCHEN', sub:'Embedded control & sensing layer for an off-grid, solar-powered autonomous kitchen', tags:'Embedded · I2C · Raspberry Pi', year:'2026',
-      role:'Embedded Systems & Hardware Integration Engineer (KCL group project)', stack:['Python','Raspberry Pi','I2C drivers','Flet GUI','LeRobot'], images:['images/solar-kitchen-1.jpg','images/solar-kitchen-2.jpg','images/solar-kitchen-3.png'],
-      desc:'A 100% solar-powered, off-grid cooking system for Sub-Saharan households — a KCL Engineering Group Projects build combining a photovoltaic energy model, an energy-aware meal-planning algorithm, and a 6-DOF SO-101 LeRobot arm. My role was Embedded Systems & Hardware Integration Engineer: I built the layer that turns the optimised cooking plan into real hardware behaviour and presents it to the user. The controller is a Raspberry Pi 4B, and the defining piece of my contribution is that I wrote every I2C sensor driver from scratch in Python at the register level, with no external libraries: a BH1750 ambient-light sensor as a proxy for real-time solar availability, a BMP280 temperature/pressure sensor with the manufacturer\'s compensation formulae implemented directly, and an HX711 load cell for ingredient weight with a custom driver handling clock-pulse generation and 24-bit acquisition over GPIO. I produced the electrical design and pin allocation — three sensors sharing a single I2C bus (SDA on GPIO 2, SCL on GPIO 3) with 4.7 kΩ pull-ups, so four Pi pins serve the whole sensor suite — documented in a pin table and electrical diagram. I then validated every sensor against reference instruments (a commercial scale, a calibrated lab thermometer, qualitative light validation), ran a combined bus-conflict integration test with all three sensors live, and measured the baseline Pi-plus-touchscreen power draw with an RS PRO energy meter to feed the energy-optimisation algorithm. On top of that I designed and built the full touch GUI in Python/Flet, deliberately simple for users with varying technological literacy, including energy-aware safety logic that greys out any recipe the battery state of charge cannot complete — the system never starts a cook it can\'t finish. On the manipulation side, the team trained an ACT policy (~52M parameters, ResNet-18 backbone — imitation learning from teleoperated demonstrations) on 31 episodes / 15,797 frames using an RTX 3060 Laptop GPU: real-world generalisation peaked at ~20,000 training steps — training beyond that overfit, with loss still falling while physical performance degraded. The policy was reliable at stirring and mixing but reached only ~60% success on pick-and-place of small or irregular objects, so Demo Day ran a dual-track strategy: ACT in its training environment, plus hardcoded trajectory replay chaining four pre-recorded actions through the LeRobot Python API at 30 fps.',
-      highlights:['Wrote all three I2C sensor drivers from scratch at the register level in Python — BH1750 light, BMP280 with the manufacturer\'s compensation formulae, HX711 24-bit load cell via a custom GPIO clocking driver — with no external libraries.','Designed the electrical layout and pin allocation: three sensors on one shared I2C bus (SDA GPIO 2, SCL GPIO 3) with 4.7 kΩ pull-ups — four Pi pins total — documented in a pin table and electrical diagram.','Validated every sensor against reference instruments, ran a combined bus-conflict integration test, and measured baseline Pi + touchscreen power draw with an RS PRO energy meter to feed the energy-optimisation algorithm.','Built the full Python/Flet touch GUI with energy-aware safety logic that greys out recipes when battery state of charge cannot complete the cook.','Team result: an ACT policy (~52M parameters, 31 teleoperated episodes) peaked at ~20,000 training steps — reliable at stirring, ~60% success on pick-and-place — with further training overfitting despite falling loss.'] },
-
-    { id:'pomodoro', idx:'07', title:'POMODORO-TIMER', sub:'A focus timer rebuilt from the guts of a discarded printer', tags:'Hardware Hack · Embedded · C++', year:'2026',
-      role:'Team — hackathon', stack:['Hardware hacking','Embedded','C++'], images:['images/pomodoro-1.jpeg','images/pomodoro-2.jpeg'],
-      desc:'A constraint-driven hardware build from a King\'s College London Robotics & Electronics Societies hackathon. The premise was simple and unforgiving: take a discarded printer, strip it for its motors, mechanics, and drive electronics, and turn that salvaged hardware into something new — in our case, a working Pomodoro focus timer. The fun of it is that you don\'t get to choose your components. You reverse-engineer what the printer actually gives you, characterise the motors and driver electronics, and design the build around those constraints, all inside the hackathon clock. We got a functioning timer out the other end and took third place.',
-      highlights:['Reverse-engineered a discarded printer\'s mechanics and drive electronics for reuse.','Repurposed the salvaged hardware into a functioning Pomodoro focus timer.','Delivered a working build under hackathon time pressure.','Third-place finish.'] },
-  ];
-
-  ROBOT = [
-    "               ┌─────────────────┐",
-    "            ╔══╧══╗         ╔══╧══╗",
-    "            ║ ╭─╮ ║         ║ ╭─╮ ║",
-    "            ║ │◉│ ║         ║ │◉│ ║",
-    "            ║ ╰─╯ ║         ║ ╰─╯ ║",
-    "            ╚══╤══╝         ╚══╤══╝",
-    "               ╰───────┬───────╯",
-    "                 ╔═════╧═════╗",
-    "          ╭──╮   ║ ▣ ▣ ▣ ▣ ▣ ║   ╭──╮",
-    "          │░▓╞═══╣ ▞▚▞▚▞▚▞▚▞ ╠═══╡▓░│",
-    "          │▒▓╞═══╣  ▪ UNIT·7 ╠═══╡▓▒│",
-    "          ╰──╯   ╚═════╦═════╝   ╰──╯",
-    "                ▟▀▀▀▀▀▀▙ ▟▀▀▀▀▀▀▙",
-    "                ┃▞▞▞▞▞▞┃ ┃▞▞▞▞▞▞┃",
-    "                ┃▚▚▚▚▚▚┃ ┃▚▚▚▚▚▚┃",
-    "                ▜▄▄▄▄▄▄▟ ▜▄▄▄▄▄▄▟",
-  ].join("\n");
-
-  skills = [
-    { head:'ROBOTICS', items:['ROS 2','MoveIt · Pinocchio','Gazebo / RViz · MuJoCo','Kinematics & Dynamics','Control Theory'] },
-    { head:'HARDWARE & EMBEDDED', items:['PCB Design & Test (EasyEDA)','Embedded C / C++','FPGA / VHDL','Register-level Sensor Drivers','3D Modelling (Fusion 360)'] },
-    { head:'PERCEPTION & ML', items:['PyTorch','OpenCV','ACT / LeRobot (Imitation Learning)','Sensor Fusion','Python · Bash · Git · Linux'] },
-  ];
-
-  componentDidMount() {
-    const full = this.props.subtitle ?? 'I build and debug complete robotic systems, from embedded sensing and hardware integration to ROS 2, perception and control.';
-    let i = 0;
-    this.typeTimer = setInterval(() => {
-      i++;
-      this.setState({ typed: full.slice(0, i) });
-      if (i >= full.length) clearInterval(this.typeTimer);
-    }, 42);
-    const tick = () => {
-      const d = new Date();
-      const p = n => String(n).padStart(2, '0');
-      this.setState({ clock: `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}` });
-    };
-    tick();
-    this.clockTimer = setInterval(tick, 1000);
-  }
-  componentWillUnmount() { clearInterval(this.typeTimer); clearInterval(this.clockTimer); }
-
-  flickTo(next) {
-    this.setState({ flicker: true });
-    setTimeout(() => { next(); try { window.scrollTo(0, 0); } catch (e) {} }, 270);
-    setTimeout(() => { this.setState({ flicker: false }); }, 640);
-  }
-  openProject(id) { this.flickTo(() => this.setState({ view: 'detail', activeId: id })); }
-  goHome() { this.flickTo(() => this.setState({ view: 'home', activeId: null })); }
-  navTo(id) {
-    const scroll = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
-    if (this.state.view !== 'home') {
-      this.flickTo(() => this.setState({ view: 'home', activeId: null }));
-      setTimeout(scroll, 700); // after the flicker transition has swapped views
-    } else scroll();
-  }
-  step(dir) {
-    const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
-    const n = (i + dir + this.PROJECTS.length) % this.PROJECTS.length;
-    this.openProject(this.PROJECTS[n].id);
-  }
-
-  renderVals() {
-    const projects = this.PROJECTS.map(p => ({ ...p, onOpen: () => this.openProject(p.id) }));
-    const i = this.PROJECTS.findIndex(p => p.id === this.state.activeId);
-    const a = i >= 0 ? this.PROJECTS[i] : null;
-    const active = a ? { ...a, hero: a.images[0] ?? '', hasHero: a.images.length > 0 && !a.heroSide, hasSideHero: a.images.length > 0 && !!a.heroSide, gallery: a.images.slice(1), hasGallery: a.images.length > 1 } : null;
-    const prev = i >= 0 ? this.PROJECTS[(i - 1 + this.PROJECTS.length) % this.PROJECTS.length] : null;
-    const nextP = i >= 0 ? this.PROJECTS[(i + 1) % this.PROJECTS.length] : null;
-    return {
-      accent: this.props.accent ?? '#1c71d8',
-      name: this.props.name ?? 'Marino Calcagni',
-      typed: this.state.typed,
-      clock: this.state.clock,
-      robot: this.ROBOT,
-      skills: this.skills.map(s => ({ ...s, count: s.items.length })),
-      projects,
-      projectCount: this.PROJECTS.length,
-      isHome: this.state.view === 'home',
-      isDetail: this.state.view === 'detail',
-      flicker: this.state.flicker,
-      active,
-      prevTitle: prev ? prev.title : '',
-      nextTitle: nextP ? nextP.title : '',
-      goHome: () => this.goHome(),
-      navAbout: () => this.navTo('about'),
-      navProjects: () => this.navTo('projects'),
-      navContact: () => this.navTo('contact'),
-      prevProject: () => this.step(-1),
-      nextProject: () => this.step(1),
-    };
-  }
-}
-</script>
+<script src="content.js"></script>   <!-- the text -->
+<script src="terminal.js"></script>  <!-- the behaviour -->
 </body>
 </html>

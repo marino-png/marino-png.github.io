@@ -1,75 +1,80 @@
-# Editing the text in Portfolio.dc.html
+# Editing the site
 
-The page is one file with two parts:
+The site is a fake terminal built from four small files. No build step, no
+dependencies: what is on disk is what gets served.
 
-- **Template** (top half, inside `<x-dc>...</x-dc>`) — the HTML/CSS layout.
-  Anything written here as plain text shows up exactly as typed.
-- **Logic** (bottom half, inside `<script data-dc-script>`) — a JS class
-  that supplies the data the template fills in via `{{ name }}` placeholders.
+| File | What it is | Edit it when |
+|---|---|---|
+| `content.js` | **All the text**: about, skills, contact, projects | you want to change words, add a project, add a link |
+| `index.html` | The page shell: title, welcome block, name banner, command buttons | you want to change the name, subtitle, status line or buttons |
+| `style.css` | Colours, layout, themes | you want to change how it looks |
+| `terminal.js` | The commands and behaviour | you want to add or change a command |
 
-Since this copy runs standalone (no Claude Design editor attached), the
-`data-props` JSON near the top of the `<script>` tag is just metadata and
-is **not** read at runtime — ignore it. Edit the `??` fallback values in
-`renderVals()` instead; those are what actually render.
+`support.js` is left over from the old site and is no longer loaded.
 
-Open `Portfolio.dc.html` in any text editor and use these landmarks:
+## Preview
 
-## 1. Header bar
-Line ~45: `<span ...>marino_systems</span>` and the `// robotics_eng` tag
-right after it — plain text, edit directly.
-
-## 2. Hero section (the big H1)
-- **Name**: line ~348, `name: this.props.name ?? 'Marino Calcagni'` —
-  change the string after `??`.
-- **Typed subtitle** (the line that types itself out under the name):
-  line ~310, `const full = this.props.subtitle ?? '...';` — change the string.
-- **Location / status badges**: lines ~69–71, `LONDON, UK` and
-  `open to collab` — plain text in the template.
-
-## 3. About section
-- Section title `// about.txt` — line ~128, plain text.
-- Paragraph — lines ~131–135, plain text, edit freely.
-- Skill columns — line ~303, the `skills` array:
-  ```js
-  skills = [
-    { head:'robotics', items:['ROS2 / ROS', 'Motion Planning', ...] },
-    ...
-  ];
-  ```
-  `head` is the column title, `items` is the bullet list. Add/remove
-  entries or whole `{ head, items }` objects freely — the layout adapts.
-
-## 4. Projects section
-Line ~261, the `PROJECTS` array — one object per project card:
-```js
-{ id:'hexapod', idx:'01', title:'HEXAPOD-VII', sub:'Terrain-adaptive six-legged walker',
-  tags:'ROS2 · GAIT · SLAM', year:'2025', role:'Lead Robotics Engineer',
-  stack:['ROS2','C++','Gazebo','IMU Fusion','MPC'],
-  desc:'... shown on the detail page ...',
-  highlights:['bullet 1','bullet 2', ...] }
 ```
-- `title`/`sub`/`tags`/`year` show in the list row.
-- `role`/`year`/`stack` show in the detail page's right-hand sidebar.
-- `desc` is the long paragraph on the detail page (`\n\n` = blank line).
-- `highlights` are the "build_log" bullet points.
-- `id` must stay unique and lowercase/no-spaces — it's used as a key.
-- Reorder, add, or delete whole project objects; `idx` is just a display
-  label, it doesn't have to be sequential.
+cd ~/website
+python3 -m http.server 8000
+```
 
-Footer line ~174 (`— EOF — © {{ name }} ...`) pulls from `name` automatically.
+Open http://localhost:8000 and hard-refresh (Ctrl+Shift+R) after each edit.
+The boot animation plays once per browser tab; open a new tab to see it again.
 
-## 5. Page-transition (CRT flicker) animation
-This doesn't contain text, but if you want to tweak its color or timing:
-line ~22, the `crtOn` keyframes, and line ~251 where the flicker overlay's
-`rgba(28,113,216,...)` is set. It already follows the same accent color.
+## Changing text (`content.js`)
 
-## 6. Accent color
-One line controls it everywhere: line ~347,
-`accent: this.props.accent ?? '#1c71d8'`. Change the hex and every
-accent-colored element (links, glow, progress bars, numerals) updates —
-no need to hunt through the rest of the file.
+- `ABOUT`: the paragraph printed by `about`.
+- `SKILLS`: one `{ head, items }` object per column. Add or remove freely.
+- `CONTACT`: one `{ text, href }` per link. `text` is shown, `href` is the target.
+- `PROJECTS`: one object per project, in display order:
+  - `title`, `sub`, `tags`, `year`: the row in the `projects` list.
+  - `role`, `stack`, `desc`, `highlights`: the project page.
+  - `images`: file paths inside `images/`. Leave as `[]` for none.
+  - `id`: lowercase, no spaces. Used by `open <id>` and in links (`#open/<id>`).
+  - `idx`: the display label ("01"). The number used by `projects <n>` is
+    simply the position in the list.
 
-## Workflow
-1. Edit the file, save.
-2. Refresh the browser tab at `http://localhost:8765/Portfolio.dc.html`
-   (the static server just serves whatever's on disk — no rebuild step).
+Inside `'single quotes'` write an apostrophe as `\'` (e.g. `'King\'s'`).
+
+## Welcome block and banner (`index.html`)
+
+- Name, subtitle and status line are plain text in the `welcome` section.
+- The `<title>` and `<meta name="description">` at the top are what search
+  engines and browser tabs show.
+- The MARINO banner is static text inside `<pre>`. To regenerate it:
+  `npx figlet-cli -f "ANSI Shadow" MARINO` and paste the result. If the new
+  banner has a different width, update the `3.2cqi` number in `style.css`
+  to roughly 160 divided by the number of characters per line (160 / 49 ≈ 3.2).
+
+## Adding a command button
+
+In `index.html`, inside `<nav class="cmdbar">`, add
+`<button data-cmd="about">about</button>`. Anything with a `data-cmd`
+attribute runs that command when clicked.
+
+## Adding a command (`terminal.js`)
+
+Add an entry to the `commands` object:
+
+```js
+hello: {
+  about: 'say hello',            // shown by `help`
+  run(args) { print('hello!'); } // args = words typed after the command
+},
+```
+
+It automatically appears in `help` and in tab completion. Always pass text
+through `esc()` before giving it to `print()`.
+
+## Colours and themes (`style.css`)
+
+The variables at the top (`--bg`, `--text`, `--accent`, ...) control every
+colour of the default dark theme. The `light` and `green` themes just below
+redefine the same variables.
+
+## Images
+
+Keep photos as `.jpg` (about 2000 px on the long side is plenty) and
+diagrams or screenshots with flat colours as `.png`. Images only download
+when a visitor opens that project.

@@ -1,0 +1,316 @@
+/* ============================================================
+   Terminal portfolio styles.
+   Colours live in the variables below — change them in one place.
+   ============================================================ */
+
+:root {
+  --bg: #070b12;        /* page / terminal background */
+  --panel: #0b1220;     /* title bar and command bar */
+  --border: #1d2840;
+  --text: #aeb9cc;      /* normal text */
+  --bright: #eef3fb;    /* headings */
+  --dim: #8294ad;       /* secondary text (still readable contrast) */
+  --accent: #4d9bf5;    /* prompt, links, highlights */
+  --ok: #7fae8a;        /* [ OK ] green */
+  color-scheme: dark;
+}
+
+/* Other themes: same variables, different values. Chosen with the `theme` command. */
+:root[data-theme="light"] {
+  --bg: #f5f6f8; --panel: #e9ecf1; --border: #c5ccd8;
+  --text: #2b3442; --bright: #0b1220; --dim: #55617a;
+  --accent: #0b57c2; --ok: #1e7a3c;
+  color-scheme: light;
+}
+:root[data-theme="green"] {
+  --bg: #000000; --panel: #031006; --border: #0f3d1a;
+  --text: #33d65c; --bright: #7dff9a; --dim: #1fa544;
+  --accent: #b6ff3c; --ok: #33d65c;
+}
+
+/* ---------- Boot screen (covers the page for a moment on first visit) ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 18px 14px;
+  background: var(--bg);
+  font: inherit;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+.boot .ok { color: var(--ok); }
+
+/* Blinking block cursor, shown when the prompt is not focused (e.g. on phones).
+   When it is focused the browser's own blinking caret is used instead. */
+@keyframes blink { 50% { opacity: 0; } }
+.prompt:not(:focus-within) label::after { content: " █"; animation: blink 1.1s step-end infinite; }
+
+/* Visitors who asked their system for less motion get no blinking. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: var(--bg); }
+
+body {
+  /* System monospace fonts only: nothing is downloaded. */
+  font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+a { color: var(--accent); }
+::selection { background: var(--accent); color: var(--bg); }
+.accent { color: var(--accent); }
+.dim { color: var(--dim); }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- The window ---------- */
+.window {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--dim);
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+
+/* ---------- Command bar (clickable commands) ---------- */
+.cmdbar {
+  position: sticky;   /* stays visible while scrolling */
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+button {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 12px;   /* big enough to tap on a phone */
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); background: var(--bg); }
+.cmdbar button::before { content: "["; color: var(--dim); }
+.cmdbar button::after  { content: "]"; color: var(--dim); }
+
+/* ---------- The screen ---------- */
+.screen {
+  flex: 1;
+  padding: 18px 14px 40px;
+  overflow-wrap: anywhere;   /* long words never overflow on phones */
+}
+
+#output > * { margin: 0 0 14px; }
+#output p { margin: 0 0 8px; }
+
+/* Welcome block: text left, banner right; stacks on narrow screens */
+.welcome { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.welcome-text { flex: 1 1 320px; min-width: 0; max-width: 60ch; }
+.welcome-banner {
+  flex: 1 1 320px;
+  min-width: 0;
+  container-type: inline-size;   /* lets the banner size itself from this box's width */
+  display: flex;
+  justify-content: center;
+}
+.welcome-banner pre {
+  margin: 0;
+  font-family: inherit;
+  /* The banner is 49 characters wide. 3.2% of the box width per character
+     keeps it inside the box at any screen size, so it can never overflow or wrap. */
+  font-size: min(3.2cqi, 17px);
+  line-height: 1.2;
+  white-space: pre;
+  overflow: hidden;
+  color: var(--accent);
+}
+/* The name heading is not shown (the banner already says it) but stays in the
+   page for screen readers and search engines. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A command the visitor ran, echoed back: "marino@portfolio:~$ about" */
+.echo .ps1 { color: var(--accent); }
+.echo { color: var(--bright); }
+
+/* ---------- Command output ---------- */
+#output > * { scroll-margin-top: 110px; }   /* don't hide under the sticky command bar */
+#output h2 { margin: 0 0 8px; font-size: 1rem; color: var(--bright); }
+#output ul, #output ol { margin: 0 0 8px; padding: 0; list-style: none; }
+.prose { max-width: 80ch; white-space: pre-line; }
+
+/* help: command name on the left, description on the right */
+.help { display: grid; grid-template-columns: max-content 1fr; gap: 4px 3ch; margin: 0 0 10px; }
+.help dd { margin: 0; color: var(--dim); }
+
+/* skills: bordered cards that wrap onto new rows when space runs out */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--border); padding: 14px 16px; }
+.card h2 { color: var(--accent); }
+.card li { padding-left: 2ch; text-indent: -2ch; }   /* wrapped lines line up after the arrow */
+.card li::before { content: "→ "; color: var(--dim); }
+.plus li { margin-bottom: 8px; padding-left: 2ch; text-indent: -2ch; max-width: 80ch; }
+.plus li::before { content: "+ "; color: var(--accent); }
+.plain li { margin-bottom: 4px; }
+
+/* projects list: number | title | subtitle | tags | year */
+.proj-list li {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1.2fr) minmax(0, 2.2fr) minmax(0, 1.1fr) 5ch;
+  gap: 4px 2ch;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.proj-title { font-weight: 700; }
+
+/* one project: a bordered box with the title sitting on the top border */
+#output > .box {
+  position: relative;
+  border: 1px solid var(--border);
+  padding: 22px 16px 14px;
+  margin-top: 22px;
+}
+#output .box > h2 {
+  position: absolute;
+  top: -0.85em;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 0 1ch;
+  background: var(--bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 2ch; margin: 12px 0; }
+.meta dt { color: var(--dim); }
+.meta dd { margin: 0; color: var(--bright); }
+.chip { display: inline-block; border: 1px solid var(--border); padding: 0 8px; margin: 0 2px 4px 0; color: var(--text); }
+
+/* project images: side by side when there is room, never wider than the screen */
+.gallery { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.gallery a { flex: 0 1 auto; max-width: 100%; border: 1px solid var(--border); padding: 6px; line-height: 0; }
+.gallery a:hover { border-color: var(--accent); }
+.gallery img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; }
+
+#output .proj-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 3ch; border-top: 1px solid var(--border); padding-top: 12px; margin: 0; }
+
+/* ---------- Prompt line ---------- */
+.prompt { display: flex; gap: 1ch; align-items: baseline; }
+.prompt label { color: var(--accent); white-space: nowrap; }
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;   /* 16px stops iOS zooming in when the field is focused */
+  color: var(--bright);
+  background: transparent;
+  border: none;
+  outline: none;     /* the blinking caret already shows focus */
+  padding: 0;
+  caret-color: var(--accent);
+  caret-shape: block;  /* block cursor where the browser supports it */
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  /* banner goes above the intro text, full width */
+  .welcome-banner { order: -1; flex-basis: 100%; justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .window { border: none; }
+  .prompt label { font-size: 13px; }
+  /* projects list: number + title on one line, the rest stacked below */
+  .proj-list li { grid-template-columns: 3ch 1fr; }
+  .proj-list li > :nth-child(n+3) { grid-column: 2; }
+}
+
+/* ============================================================
+   MOTION
+   All the animation lives here. Delete this whole section and the
+   site still works, just without movement. Visitors whose system
+   asks for reduced motion get none of it (see the rule near the top).
+   ============================================================ */
+
+/* Smooth colour changes on hover and when switching theme */
+body, .titlebar, .cmdbar, button, a, .dots i, .proj-list li, .gallery a, .card, .chip {
+  transition: background-color .25s, color .2s, border-color .2s, box-shadow .2s, transform .15s;
+}
+
+/* Title-bar dots: light up like real window buttons when hovered */
+.dots i:hover { transform: scale(1.25); }
+.dots i:nth-child(1):hover { background: #ff5f57; box-shadow: 0 0 10px #ff5f57; }
+.dots i:nth-child(2):hover { background: #febc2e; box-shadow: 0 0 10px #febc2e; }
+.dots i:nth-child(3):hover { background: #28c840; box-shadow: 0 0 10px #28c840; }
+
+/* Command buttons: glow on hover, press down on click, stay lit for the current command */
+button:hover, button.active {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+button.active { border-color: var(--accent); }
+
+/* Links glow a little on hover */
+#output a:hover { text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+/* The echoed command is "typed" one character at a time.
+   --n is the number of characters (set by terminal.js). */
+@keyframes typing { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
+.typed {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: typing calc(var(--n) * 30ms) steps(var(--n)) backwards;
+}
+
+/* Output appears line by line: each piece fades up a moment after the one before.
+   terminal.js gives every piece its own animation-delay. */
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
+.reveal { animation: reveal .35s ease-out backwards; }
+
+/* Welcome block: the banner is "drawn" left to right once the page is ready */
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.welcome.go .welcome-banner pre { animation: wipe .9s steps(49) backwards; }
+
+/* Project rows: highlight and nudge the row under the mouse */
+.proj-list li:hover { background: var(--panel); transform: translateX(6px); }
+/* Skill cards and stack chips light up */
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chip:hover { border-color: var(--accent); color: var(--bright); }
+/* Project images lift slightly */
+.gallery a:hover { transform: scale(1.015); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* Boot screen fades away instead of vanishing */
+.boot { transition: opacity .3s; }
+.boot.out { opacity: 0; pointer-events: none; }
